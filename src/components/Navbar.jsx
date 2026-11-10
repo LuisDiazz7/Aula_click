@@ -44,6 +44,9 @@ export default function Navbar() {
               <NavLink to="/asignaturas" className={linkClass} onClick={() => setOpen(false)}>
                 Asignaturas
               </NavLink>
+              <NavLink to="/ensayos" className={linkClass} onClick={() => setOpen(false)}>
+                Ensayos
+              </NavLink>
               <NavLink
                 to="/tutor-ia"
                 className={`${linkClass} nav-link-icon`}

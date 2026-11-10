@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '../hooks/useAuth'
 import { getCursos, actualizarPerfilEstudiante } from '../services/profileService'
 import Loading from '../components/Loading'
+import EspecialidadSelector from '../components/EspecialidadSelector'
 
 export default function Perfil() {
   const navigate = useNavigate()
@@ -13,6 +14,7 @@ export default function Perfil() {
   const [nombre, setNombre] = useState('')
   const [idCurso, setIdCurso] = useState('')
   const [area, setArea] = useState('Científico Humanista')
+  const [tp, setTp] = useState({ idEspecialidad: '', idMencion: '' })
   const [error, setError] = useState('')
   const [guardando, setGuardando] = useState(false)
 
@@ -21,6 +23,7 @@ export default function Perfil() {
     setNombre(perfil.nombre)
     setIdCurso(String(perfil.id_curso))
     setArea(perfil.area || 'Científico Humanista')
+    setTp({ idEspecialidad: perfil.id_especialidad ? String(perfil.id_especialidad) : '', idMencion: perfil.id_mencion ? String(perfil.id_mencion) : '' })
     ;(async () => {
       const { data } = await getCursos()
       setCursos(data || [])
@@ -34,12 +37,15 @@ export default function Perfil() {
     setError('')
     if (!nombre.trim()) return setError('El nombre no puede estar vacío.')
     if (!idCurso) return setError('Selecciona un curso.')
+    if (area === 'Técnico Profesional' && !tp.idEspecialidad) return setError('Selecciona tu especialidad técnico-profesional.')
 
     setGuardando(true)
     const result = await actualizarPerfilEstudiante(perfil.id, {
       nombre: nombre.trim(),
       idCurso: Number(idCurso),
       area,
+      idEspecialidad: Number(tp.idEspecialidad) || null,
+      idMencion: Number(tp.idMencion) || null,
     })
 
     if (result.error) {
@@ -69,6 +75,7 @@ export default function Perfil() {
           <p className="muted">{user?.email}</p>
           <span className="chip-chip">{perfil.cursos?.nombre}</span>
           <span className="chip-chip alt">{perfil.area}</span>
+          {perfil.especialidades_tp && <span className="chip-chip">{perfil.especialidades_tp.nombre}</span>}
         </aside>
 
         <div className="profile-data">
@@ -86,6 +93,21 @@ export default function Perfil() {
                 <span>Área / Mención</span>
                 <strong>{perfil.area}</strong>
               </div>
+              {perfil.area === 'Técnico Profesional' && (
+                <div className="info-row">
+                  <span>Especialidad</span>
+                  <strong>
+                    {perfil.especialidades_tp ? (
+                      <Link to={`/especialidad/${perfil.especialidades_tp.id}`}>
+                        {perfil.especialidades_tp.nombre}
+                        {perfil.menciones_tp ? ` · Mención ${perfil.menciones_tp.nombre}` : ''}
+                      </Link>
+                    ) : (
+                      'Sin elegir'
+                    )}
+                  </strong>
+                </div>
+              )}
               <div className="info-row">
                 <span>Correo</span>
                 <strong>{user?.email}</strong>
@@ -122,6 +144,7 @@ export default function Perfil() {
                   <option value="Técnico Profesional">Técnico Profesional</option>
                 </select>
               </div>
+              {area === 'Técnico Profesional' && <EspecialidadSelector valor={tp} onChange={setTp} />}
               {error && <p className="form-error">{error}</p>}
               <div className="btn-row">
                 <button type="submit" className="btn btn-primary" disabled={guardando}>
