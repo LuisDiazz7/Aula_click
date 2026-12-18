@@ -17,6 +17,11 @@ import Perfil from './pages/Perfil'
 import TutorIA from './pages/TutorIA'
 import Landing from './pages/Landing'
 import Privacidad from './pages/Privacidad'
+import Especialidades from './pages/Especialidades'
+import DetalleEspecialidad from './pages/DetalleEspecialidad'
+import Ensayos from './pages/Ensayos'
+import RendirEnsayo from './pages/RendirEnsayo'
+import RevisionEnsayo from './pages/RevisionEnsayo'
 
 function FallbackRoute() {
   const { user, perfil } = useAuth()
@@ -51,6 +56,11 @@ function Shell() {
               <Route path="/tema/:id/ejercitacion" element={<Ejercitacion />} />
               <Route path="/tutor-ia" element={<TutorIA />} />
               <Route path="/perfil" element={<Perfil />} />
+              <Route path="/especialidades" element={<Especialidades />} />
+              <Route path="/especialidad/:id" element={<DetalleEspecialidad />} />
+              <Route path="/ensayos" element={<Ensayos />} />
+              <Route path="/ensayos/rendir" element={<RendirEnsayo />} />
+              <Route path="/ensayos/:id" element={<RevisionEnsayo />} />
             </Route>
           </Route>
 

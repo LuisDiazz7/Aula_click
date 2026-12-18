@@ -33,7 +33,7 @@ export default function Registro() {
     if (msg) return
 
     setCargando(true)
-    const result = await signUp(correo.trim(), contrasena)
+    const result = await signUp(correo.trim(), contrasena, nombre.trim())
     if (result.error) {
       setError(result.error)
       setCargando(false)

@@ -1,15 +1,18 @@
 import { supabase } from './supabase'
 
-export async function signUp(correo, contrasena) {
+export async function signUp(correo, contrasena, nombre) {
   const { data: authData, error: authError } = await supabase.auth.signUp({
     email: correo,
     password: contrasena,
+    // El nombre queda en la cuenta para no volver a pedirlo al crear el perfil.
+    options: nombre ? { data: { nombre } } : undefined,
   })
 
   if (authError) return { error: authError.message }
   if (!authData?.user) return { error: 'No se pudo crear la cuenta. Revisa la información.' }
 
-  return { success: true, user: authData.user }
+  // Sin sesión significa que Supabase exige confirmar el correo antes de entrar.
+  return { success: true, user: authData.user, requiereConfirmacion: !authData.session }
 }
 
 export async function signIn(correo, contrasena) {

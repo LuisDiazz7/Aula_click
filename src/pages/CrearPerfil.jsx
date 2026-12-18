@@ -1,17 +1,19 @@
 import { useEffect, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { Navigate, useNavigate } from 'react-router-dom'
 import { useAuth } from '../hooks/useAuth'
-import { getCursos, crearPerfilEstudiante, getUsuarioPorCorreo } from '../services/profileService'
+import { getCursos, crearPerfilEstudiante, getUsuarioPorCorreo, getPerfilEstudiante } from '../services/profileService'
 import Loading from '../components/Loading'
+import EspecialidadSelector from '../components/EspecialidadSelector'
 
 export default function CrearPerfil() {
   const navigate = useNavigate()
-  const { user, usuarioDb, cargarPerfil } = useAuth()
+  const { user, usuarioDb, perfil, cargarPerfil } = useAuth()
 
   const [cursos, setCursos] = useState([])
-  const [nombre, setNombre] = useState('')
+  const [nombre, setNombre] = useState(user?.user_metadata?.nombre || '')
   const [idCurso, setIdCurso] = useState('')
   const [area, setArea] = useState('Científico Humanista')
+  const [tp, setTp] = useState({ idEspecialidad: '', idMencion: '' })
   const [usuarioId, setUsuarioId] = useState(null)
   const [error, setError] = useState('')
   const [cargando, setCargando] = useState(false)
@@ -29,10 +31,22 @@ export default function CrearPerfil() {
         id = data?.id
       }
       setUsuarioId(id)
+
+      // Si el perfil ya existe (p. ej. el contexto aún no lo había cargado),
+      // no volvemos a pedir los datos.
+      if (id) {
+        const { data: existente } = await getPerfilEstudiante(id)
+        if (existente) {
+          await cargarPerfil(id)
+          navigate('/inicio', { replace: true })
+          return
+        }
+      }
       setInicializando(false)
     })()
   }, [user, usuarioDb])
 
+  if (perfil) return <Navigate to="/inicio" replace />
   if (inicializando) return <Loading text="Preparando tu perfil..." />
   if (!user || !usuarioId) {
     return (
@@ -48,6 +62,7 @@ export default function CrearPerfil() {
 
     if (!nombre.trim()) return setError('Ingresa tu nombre.')
     if (!idCurso) return setError('Selecciona tu curso.')
+    if (area === 'Técnico Profesional' && !tp.idEspecialidad) return setError('Selecciona tu especialidad técnico-profesional.')
 
     setCargando(true)
     const result = await crearPerfilEstudiante({
@@ -55,6 +70,8 @@ export default function CrearPerfil() {
       nombre: nombre.trim(),
       idCurso: Number(idCurso),
       area,
+      idEspecialidad: Number(tp.idEspecialidad) || null,
+      idMencion: Number(tp.idMencion) || null,
     })
 
     if (result.error) {
@@ -115,6 +132,8 @@ export default function CrearPerfil() {
           </select>
           <small>Define el plan de estudios que seguirás en la plataforma.</small>
         </div>
+
+        {area === 'Técnico Profesional' && <EspecialidadSelector valor={tp} onChange={setTp} />}
 
         {error && <p className="form-error">{error}</p>}
 

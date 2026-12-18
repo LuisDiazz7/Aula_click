@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useState } from 'react'
+import { createContext, useContext, useEffect, useRef, useState } from 'react'
 import { getSession, onAuthStateChange, asegurarUsuarioEnBase } from '../services/authService'
 import { getPerfilEstudiante } from '../services/profileService'
 
@@ -16,17 +16,32 @@ export function AuthProvider({ children }) {
     return data || null
   }
 
+  const ultimaPeticion = useRef(0)
+
+  // Carga sesión, usuario y perfil, y los publica TODOS juntos. Si se publicara
+  // `user` antes de tener el perfil, las rutas verían "usuario sin perfil" por
+  // un instante y redirigirían a /crear-perfil aunque el perfil ya exista.
   async function refrescarSesion() {
+    const peticion = ++ultimaPeticion.current
     const session = await getSession()
-    setUser(session?.user ?? null)
-    if (session?.user) {
-      const dbUser = await asegurarUsuarioEnBase(session.user.email)
-      setUsuarioDb(dbUser || null)
-      if (dbUser) await cargarPerfil(dbUser.id)
-    } else {
-      setUsuarioDb(null)
-      setPerfil(null)
+    const nuevoUser = session?.user ?? null
+    let dbUser = null
+    let nuevoPerfil = null
+
+    if (nuevoUser) {
+      dbUser = (await asegurarUsuarioEnBase(nuevoUser.email)) || null
+      if (dbUser) {
+        const { data } = await getPerfilEstudiante(dbUser.id)
+        nuevoPerfil = data || null
+      }
     }
+
+    // Ignora respuestas de llamadas anteriores que terminaron más tarde.
+    if (peticion !== ultimaPeticion.current) return
+
+    setUser(nuevoUser)
+    setUsuarioDb(dbUser)
+    setPerfil(nuevoPerfil)
     setLoading(false)
   }
 
