@@ -4,6 +4,8 @@ import { useAuth } from '../hooks/useAuth'
 import { armarEnsayo, guardarEnsayo } from '../services/ensayoService'
 import { getAsignatura } from '../services/contentService'
 import { getEspecialidad } from '../services/tpService'
+import { PRUEBAS_PAES, segundosSugeridos } from '../data/pruebasPaes'
+import TextoLectura from '../components/TextoLectura'
 import EnsayoRevision, { formatoTiempo } from '../components/EnsayoRevision'
 import Loading from '../components/Loading'
 
@@ -14,9 +16,12 @@ export default function RendirEnsayo() {
   const navigate = useNavigate()
   const { usuarioDb } = useAuth()
 
-  const tipo = params.get('tipo') === 'especialidad' ? 'especialidad' : 'asignatura'
-  const idReferencia = Number(params.get('id'))
-  const cantidad = Math.max(1, Math.min(60, Number(params.get('n')) || 10))
+  const prueba = params.get('tipo') === 'paes' && Object.hasOwn(PRUEBAS_PAES, params.get('id'))
+    ? PRUEBAS_PAES[params.get('id')]
+    : null
+  const tipo = prueba ? 'paes' : params.get('tipo') === 'especialidad' ? 'especialidad' : 'asignatura'
+  const idReferencia = prueba ? params.get('id') : Number(params.get('id'))
+  const cantidad = Math.max(1, Math.min(prueba?.preguntas ?? 60, Number(params.get('n')) || 10))
 
   const [titulo, setTitulo] = useState('')
   const [preguntas, setPreguntas] = useState([])
@@ -33,15 +38,21 @@ export default function RendirEnsayo() {
     ;(async () => {
       const [{ data, error }, nombre] = await Promise.all([
         armarEnsayo(tipo, idReferencia, cantidad),
-        tipo === 'especialidad'
-          ? getEspecialidad(idReferencia).then((r) => r.data?.nombre)
-          : getAsignatura(idReferencia).then((r) => r.data?.nombre),
+        tipo === 'paes'
+          ? PRUEBAS_PAES[idReferencia].nombre
+          : tipo === 'especialidad'
+            ? getEspecialidad(idReferencia).then((r) => r.data?.nombre)
+            : getAsignatura(idReferencia).then((r) => r.data?.nombre),
       ])
       if (error) {
         setFallo(error)
         return
       }
-      setTitulo(`Ensayo de ${nombre || (tipo === 'especialidad' ? 'especialidad' : 'asignatura')}`)
+      setTitulo(
+        tipo === 'paes'
+          ? `Ensayo PAES ${nombre}`
+          : `Ensayo de ${nombre || (tipo === 'especialidad' ? 'especialidad' : 'asignatura')}`,
+      )
       setPreguntas(data)
       setRespuestas(new Array(data.length).fill(null))
       setEtapa('rindiendo')
@@ -82,6 +93,7 @@ export default function RendirEnsayo() {
   const respondidas = respuestas.filter((r) => r !== null).length
   const sinResponder = preguntas.length - respondidas
   const pregunta = preguntas[indice]
+  const limite = prueba ? segundosSugeridos(prueba, preguntas.length) : null
 
   function marcar(letra) {
     setRespuestas((prev) => {
@@ -117,6 +129,7 @@ export default function RendirEnsayo() {
       respuesta_dada: respuestas[i],
       es_correcta: respuestas[i] === p.respuesta_correcta,
       explicacion: p.retroalimentacion,
+      lecturas: p.lecturas,
     }))
     const correctas = detalle.filter((d) => d.es_correcta).length
     setResultadoLocal({
@@ -142,14 +155,19 @@ export default function RendirEnsayo() {
       <div className="quiz-card ensayo-rendir">
         <div className="quiz-toolbar">
           <span className="question-number">Pregunta {indice + 1} de {preguntas.length}</span>
-          <span className="quiz-timer">⏱ {formatoTiempo(segundos)}</span>
+          <span className="quiz-timer">⏱ {formatoTiempo(segundos)}{limite && ` de ${formatoTiempo(limite)}`}</span>
         </div>
         <div className="quiz-progress">
           <div className="quiz-progress-bar" style={{ width: `${(respondidas / preguntas.length) * 100}%` }}></div>
         </div>
 
+        {limite && segundos >= limite && (
+          <p className="paes-nota" role="status">Se cumplió el tiempo de la prueba. Puedes terminar el ensayo o seguir practicando.</p>
+        )}
+
         <div className="question">
           {pregunta.tema && <span className="page-eyebrow">{pregunta.tema}</span>}
+          <TextoLectura key={pregunta.id_lectura} lectura={pregunta.lecturas} abierto />
           <h3>{pregunta.enunciado}</h3>
           <div className="options">
             {LETRAS.map((letra) => (

@@ -5365,6 +5365,13 @@ html {
   color: var(--text-muted);
 }
 
+.paes-detalle {
+  margin: 0 0 1.1rem;
+  max-width: 75ch;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
 .paes-ejes {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));

@@ -1,20 +1,31 @@
 import { supabase } from './supabase'
+import { PRUEBAS_PAES } from '../data/pruebasPaes'
+import { elegirPorLectura, elegirPorTema, mezclar } from '../utils/seleccionEnsayo'
 
 const CAMPOS_PREGUNTA = 'id, enunciado, alt_a, alt_b, alt_c, alt_d, respuesta_correcta, retroalimentacion'
-
-function mezclar(lista) {
-  const copia = [...lista]
-  for (let i = copia.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1))
-    ;[copia[i], copia[j]] = [copia[j], copia[i]]
-  }
-  return copia
-}
 
 // Banco de preguntas disponible para un ensayo.
 // tipo 'asignatura': ejercicios de todos los temas de esa asignatura.
 // tipo 'especialidad': preguntas de la especialidad técnico-profesional.
+// tipo 'paes': preguntas de los temas de esa prueba, o textos completos en Competencia Lectora.
 async function getBanco(tipo, id) {
+  if (tipo === 'paes') {
+    const prueba = PRUEBAS_PAES[id]
+    if (prueba.lecturas) {
+      const { data, error } = await supabase
+        .from('preguntas_lectura')
+        .select(`${CAMPOS_PREGUNTA}, orden, id_lectura, lecturas!inner ( titulo, tipo, texto )`)
+      if (error) return { error: error.message }
+      return { data: (data || []).map((p) => ({ ...p, origen: 'lectura', tema: p.lecturas.tipo })) }
+    }
+    const { data, error } = await supabase
+      .from('ejercicios')
+      .select(`${CAMPOS_PREGUNTA}, id_tema, temas ( nombre )`)
+      .in('id_tema', prueba.temas)
+    if (error) return { error: error.message }
+    return { data: (data || []).map((p) => ({ ...p, origen: 'ejercicio', tema: p.temas?.nombre })) }
+  }
+
   if (tipo === 'especialidad') {
     const { data, error } = await supabase
       .from('preguntas_tp')
@@ -33,6 +44,16 @@ async function getBanco(tipo, id) {
 }
 
 export async function contarBanco(tipo, id) {
+  if (tipo === 'paes') {
+    const prueba = PRUEBAS_PAES[id]
+    const base = supabase
+      .from(prueba.lecturas ? 'preguntas_lectura' : 'ejercicios')
+      .select('id', { count: 'exact', head: true })
+    const { count, error } = await (prueba.lecturas ? base : base.in('id_tema', prueba.temas))
+    if (error) return { count: 0, error: error.message }
+    return { count: count ?? 0 }
+  }
+
   const tabla = tipo === 'especialidad' ? 'preguntas_tp' : 'ejercicios'
   let consulta = supabase.from(tabla).select(
     tipo === 'especialidad' ? 'id' : 'id, temas!inner ( ramas!inner ( id_asignatura ) )',
@@ -46,11 +67,16 @@ export async function contarBanco(tipo, id) {
   return { count: count ?? 0 }
 }
 
-// Arma un ensayo con `cantidad` preguntas al azar del banco.
+// Arma un ensayo con `cantidad` preguntas al azar del banco. Los ensayos PAES reparten
+// las preguntas entre los temas de la prueba o entre textos completos.
 export async function armarEnsayo(tipo, id, cantidad) {
   const { data, error } = await getBanco(tipo, id)
   if (error) return { error }
   if (!data.length) return { error: 'Aún no hay preguntas disponibles para este ensayo.' }
+  if (tipo === 'paes') {
+    const elegir = PRUEBAS_PAES[id].lecturas ? elegirPorLectura : elegirPorTema
+    return { data: elegir(data, cantidad) }
+  }
   return { data: mezclar(data).slice(0, cantidad) }
 }
 
@@ -70,16 +96,19 @@ export async function guardarEnsayo({ idUsuario, tipo, idReferencia, titulo, pre
     respuesta_dada: respuestas[i] ?? null,
     es_correcta: respuestas[i] === p.respuesta_correcta,
     explicacion: p.retroalimentacion ?? null,
+    ...(p.id_lectura ? { id_lectura: p.id_lectura } : {}),
   }))
   const correctas = detalle.filter((d) => d.es_correcta).length
   const total = detalle.length
+  // Un ensayo PAES se guarda como ensayo de la asignatura a la que pertenece la prueba.
+  const idAsignatura = tipo === 'paes' ? PRUEBAS_PAES[idReferencia].idAsignatura : idReferencia
 
   const { data: ensayo, error } = await supabase
     .from('ensayos')
     .insert({
       id_usuario: idUsuario,
-      tipo,
-      id_asignatura: tipo === 'asignatura' ? idReferencia : null,
+      tipo: tipo === 'especialidad' ? 'especialidad' : 'asignatura',
+      id_asignatura: tipo === 'especialidad' ? null : idAsignatura,
       id_especialidad: tipo === 'especialidad' ? idReferencia : null,
       titulo,
       total_preguntas: total,
@@ -120,7 +149,7 @@ export async function getEnsayo(idEnsayo) {
     .from('ensayos')
     .select(`
       id, tipo, titulo, total_preguntas, correctas, puntaje, tiempo_segundos, fecha,
-      ensayo_respuestas ( id, orden, enunciado, alt_a, alt_b, alt_c, alt_d, respuesta_correcta, respuesta_dada, es_correcta, explicacion )
+      ensayo_respuestas ( id, orden, enunciado, alt_a, alt_b, alt_c, alt_d, respuesta_correcta, respuesta_dada, es_correcta, explicacion, lecturas ( titulo, texto ) )
     `)
     .eq('id', idEnsayo)
     .order('orden', { referencedTable: 'ensayo_respuestas' })

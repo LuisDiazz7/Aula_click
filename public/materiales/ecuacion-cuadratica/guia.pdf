@@ -1,0 +1,100 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [8 0 R 10 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Symbol >>
+endobj
+6 0 obj
+<< /Title (Gu\355a: Ecuaci\363n de segundo grado) /Producer (Aula Click) >>
+endobj
+7 0 obj
+<< /Length 3999 >>
+stream
+0.310 0.270 0.900 rg 0 682 612 110 re f
+BT 0.880 0.900 1.000 rg 56.00 746.00 Td /F1 10 Tf (MATEM\301TICA \267 GU\315A DE ESTUDIO) Tj ET
+BT 1.000 1.000 1.000 rg 56.00 720.00 Td /F2 20 Tf (Gu\355a: Ecuaci\363n de segundo grado) Tj ET
+BT 0.390 0.450 0.550 rg 56.00 635.50 Td /F2 10 Tf (M1 \267 \301lgebra y funciones \267 Funci\363n cuadr\341tica: ecuaciones de segundo grado) Tj ET
+BT 0.310 0.270 0.900 rg 56.00 601.20 Td /F2 14 Tf (\277De qu\351 trata?) Tj ET
+BT 0.060 0.090 0.160 rg 56.00 579.25 Td /F1 11 Tf (Una ecuaci\363n de segundo grado tiene la forma ax^2 + bx + c = 0, con a ) Tj /F3 11 Tf (\271) Tj /F1 11 Tf ( 0. Sus soluciones reales) Tj ET
+BT 0.060 0.090 0.160 rg 56.00 563.30 Td /F1 11 Tf (son los puntos donde la par\341bola asociada corta al eje X.) Tj ET
+BT 0.310 0.270 0.900 rg 56.00 525.00 Td /F2 14 Tf (Conceptos clave) Tj ET
+BT 0.310 0.270 0.900 rg 58.00 503.05 Td /F1 11 Tf (\225) Tj ET
+BT 0.060 0.090 0.160 rg 72.00 503.05 Td /F1 11 Tf (F\363rmula general: x = \() Tj /F3 11 Tf (-) Tj /F1 11 Tf (b ) Tj /F3 11 Tf (\261) Tj /F1 11 Tf ( ) Tj /F3 11 Tf (\326) Tj /F1 11 Tf (\(b^2 ) Tj /F3 11 Tf (-) Tj /F1 11 Tf ( 4ac\)\) / \(2a\).) Tj ET
+BT 0.310 0.270 0.900 rg 58.00 484.10 Td /F1 11 Tf (\225) Tj ET
+BT 0.060 0.090 0.160 rg 72.00 484.10 Td /F1 11 Tf (Discriminante ) Tj /F3 11 Tf (D) Tj /F1 11 Tf ( = b^2 ) Tj /F3 11 Tf (-) Tj /F1 11 Tf ( 4ac. Si ) Tj /F3 11 Tf (D) Tj /F1 11 Tf ( > 0 hay dos soluciones reales; si ) Tj /F3 11 Tf (D) Tj /F1 11 Tf ( = 0, una; si ) Tj /F3 11 Tf (D) Tj /F1 11 Tf ( < 0, ninguna) Tj ET
+BT 0.060 0.090 0.160 rg 72.00 468.15 Td /F1 11 Tf (real.) Tj ET
+BT 0.310 0.270 0.900 rg 58.00 449.20 Td /F1 11 Tf (\225) Tj ET
+BT 0.060 0.090 0.160 rg 72.00 449.20 Td /F1 11 Tf (Factorizaci\363n: x^2 ) Tj /F3 11 Tf (-) Tj /F1 11 Tf ( 5x + 6 = \(x ) Tj /F3 11 Tf (-) Tj /F1 11 Tf ( 2\)\(x ) Tj /F3 11 Tf (-) Tj /F1 11 Tf ( 3\) = 0, entonces x = 2 o x = 3.) Tj ET
+BT 0.310 0.270 0.900 rg 58.00 430.25 Td /F1 11 Tf (\225) Tj ET
+BT 0.060 0.090 0.160 rg 72.00 430.25 Td /F1 11 Tf (Si falta el t\351rmino c, se factoriza por x. Nunca dividas por x: perder\355as la soluci\363n x = 0.) Tj ET
+BT 0.310 0.270 0.900 rg 58.00 411.30 Td /F1 11 Tf (\225) Tj ET
+BT 0.060 0.090 0.160 rg 72.00 411.30 Td /F1 11 Tf (Suma de las soluciones: ) Tj /F3 11 Tf (-) Tj /F1 11 Tf (b/a. Producto de las soluciones: c/a.) Tj ET
+BT 0.310 0.270 0.900 rg 58.00 392.35 Td /F1 11 Tf (\225) Tj ET
+BT 0.060 0.090 0.160 rg 72.00 392.35 Td /F1 11 Tf (En problemas con contexto, descarta las soluciones que no tienen sentido, como una longitud) Tj ET
+BT 0.060 0.090 0.160 rg 72.00 376.40 Td /F1 11 Tf (negativa.) Tj ET
+BT 0.310 0.270 0.900 rg 56.00 338.10 Td /F2 14 Tf (Ejemplo resuelto) Tj ET
+0.950 0.950 1.000 rg 56 273.6500000000001 500 58.45 re f
+0.310 0.270 0.900 rg 56 273.6500000000001 3 58.45 re f
+BT 0.310 0.270 0.900 rg 70.00 304.88 Td /F2 10.5 Tf (Problema) Tj ET
+BT 0.060 0.090 0.160 rg 70.00 285.65 Td /F1 10.5 Tf (Un rect\341ngulo tiene \341rea 24 cm^2 y su largo mide 2 cm m\341s que su ancho. \277Cu\341nto mide el ancho?) Tj ET
+0.950 0.950 1.000 rg 56 203.2000000000001 500 58.45 re f
+0.310 0.270 0.900 rg 56 203.2000000000001 3 58.45 re f
+BT 0.310 0.270 0.900 rg 70.00 234.43 Td /F2 10.5 Tf (Soluci\363n) Tj ET
+BT 0.060 0.090 0.160 rg 70.00 215.20 Td /F1 10.5 Tf (x\(x + 2\) = 24, es decir, x^2 + 2x ) Tj /F3 10.5 Tf (-) Tj /F1 10.5 Tf ( 24 = \(x + 6\)\(x ) Tj /F3 10.5 Tf (-) Tj /F1 10.5 Tf ( 4\) = 0. Como x > 0, el ancho mide 4 cm.) Tj ET
+BT 0.310 0.270 0.900 rg 56.00 160.90 Td /F2 14 Tf (Consejo) Tj ET
+0.950 0.950 1.000 rg 56 115.6750000000001 500 39.225 re f
+0.310 0.270 0.900 rg 56 115.6750000000001 3 39.225 re f
+BT 0.060 0.090 0.160 rg 70.00 127.68 Td /F1 10.5 Tf (Antes de usar la f\363rmula general, intenta factorizar: ahorra tiempo.) Tj ET
+0.880 0.900 0.940 RG 0.8 w 56 44 m 556 44 l S
+BT 0.390 0.450 0.550 rg 56.00 30.00 Td /F1 8.5 Tf (Aula Click \267 Material de preparaci\363n PAES) Tj ET
+BT 0.390 0.450 0.550 rg 503.55 30.00 Td /F1 8.5 Tf (P\341gina 1 de 2) Tj ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 7 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> >>
+endobj
+9 0 obj
+<< /Length 714 >>
+stream
+BT 0.390 0.450 0.550 rg 56.00 756.00 Td /F1 9 Tf (Gu\355a: Ecuaci\363n de segundo grado) Tj ET
+0.880 0.900 0.940 RG 0.8 w 56 748 m 556 748 l S
+BT 0.310 0.270 0.900 rg 56.00 691.70 Td /F2 14 Tf (Para seguir practicando) Tj ET
+BT 0.060 0.090 0.160 rg 56.00 669.75 Td /F1 11 Tf (Descarga el PDF de ejercicios de este tema, revisa los videos en Aula Click y luego resuelve la) Tj ET
+BT 0.060 0.090 0.160 rg 56.00 653.80 Td /F1 11 Tf (ejercitaci\363n en l\355nea para medir tu avance.) Tj ET
+0.880 0.900 0.940 RG 0.8 w 56 44 m 556 44 l S
+BT 0.390 0.450 0.550 rg 56.00 30.00 Td /F1 8.5 Tf (Aula Click \267 Material de preparaci\363n PAES) Tj ET
+BT 0.390 0.450 0.550 rg 503.55 30.00 Td /F1 8.5 Tf (P\341gina 2 de 2) Tj ET
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 9 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> >>
+endobj
+xref
+0 11
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000128 00000 n 
+0000000225 00000 n 
+0000000327 00000 n 
+0000000394 00000 n 
+0000000485 00000 n 
+0000004536 00000 n 
+0000004682 00000 n 
+0000005447 00000 n 
+trailer
+<< /Size 11 /Root 1 0 R /Info 6 0 R >>
+startxref
+5594
+%%EOF

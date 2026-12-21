@@ -1,0 +1,83 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [8 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Symbol >>
+endobj
+6 0 obj
+<< /Title (Gu\355a: Funciones seno y coseno) /Producer (Aula Click) >>
+endobj
+7 0 obj
+<< /Length 3901 >>
+stream
+0.310 0.270 0.900 rg 0 682 612 110 re f
+BT 0.880 0.900 1.000 rg 56.00 746.00 Td /F1 10 Tf (MATEM\301TICA \267 GU\315A DE ESTUDIO) Tj ET
+BT 1.000 1.000 1.000 rg 56.00 720.00 Td /F2 20 Tf (Gu\355a: Funciones seno y coseno) Tj ET
+BT 0.390 0.450 0.550 rg 56.00 635.50 Td /F2 10 Tf (M2 \267 \301lgebra y funciones \267 Funciones trigonom\351tricas) Tj ET
+BT 0.310 0.270 0.900 rg 56.00 601.20 Td /F2 14 Tf (\277De qu\351 trata?) Tj ET
+BT 0.060 0.090 0.160 rg 56.00 579.25 Td /F1 11 Tf (Las funciones seno y coseno son peri\363dicas y modelan fen\363menos que se repiten, como las mareas,) Tj ET
+BT 0.060 0.090 0.160 rg 56.00 563.30 Td /F1 11 Tf (el sonido o una rueda en movimiento.) Tj ET
+BT 0.310 0.270 0.900 rg 56.00 525.00 Td /F2 14 Tf (Conceptos clave) Tj ET
+BT 0.310 0.270 0.900 rg 58.00 503.05 Td /F1 11 Tf (\225) Tj ET
+BT 0.060 0.090 0.160 rg 72.00 503.05 Td /F1 11 Tf (En f\(x\) = sen\(x\) y f\(x\) = cos\(x\), el per\355odo es 2) Tj /F3 11 Tf (p) Tj /F1 11 Tf ( y el recorrido es el intervalo [) Tj /F3 11 Tf (-) Tj /F1 11 Tf (1, 1].) Tj ET
+BT 0.310 0.270 0.900 rg 58.00 484.10 Td /F1 11 Tf (\225) Tj ET
+BT 0.060 0.090 0.160 rg 72.00 484.10 Td /F1 11 Tf (Equivalencia: 180\260 = ) Tj /F3 11 Tf (p) Tj /F1 11 Tf ( radianes.) Tj ET
+BT 0.310 0.270 0.900 rg 58.00 465.15 Td /F1 11 Tf (\225) Tj ET
+BT 0.060 0.090 0.160 rg 72.00 465.15 Td /F1 11 Tf (En f\(x\) = A\267sen\(Bx\) + D: amplitud |A|, per\355odo 2) Tj /F3 11 Tf (p) Tj /F1 11 Tf (/|B| y desplazamiento vertical D.) Tj ET
+BT 0.310 0.270 0.900 rg 58.00 446.20 Td /F1 11 Tf (\225) Tj ET
+BT 0.060 0.090 0.160 rg 72.00 446.20 Td /F1 11 Tf (Valor m\341ximo: D + |A|. Valor m\355nimo: D ) Tj /F3 11 Tf (-) Tj /F1 11 Tf ( |A|.) Tj ET
+BT 0.310 0.270 0.900 rg 58.00 427.25 Td /F1 11 Tf (\225) Tj ET
+BT 0.060 0.090 0.160 rg 72.00 427.25 Td /F1 11 Tf (sen\(0\) = 0, sen\() Tj /F3 11 Tf (p) Tj /F1 11 Tf (/2\) = 1, cos\(0\) = 1, cos\() Tj /F3 11 Tf (p) Tj /F1 11 Tf (/2\) = 0 y cos\() Tj /F3 11 Tf (p) Tj /F1 11 Tf (\) = ) Tj /F3 11 Tf (-) Tj /F1 11 Tf (1.) Tj ET
+BT 0.310 0.270 0.900 rg 58.00 408.30 Td /F1 11 Tf (\225) Tj ET
+BT 0.060 0.090 0.160 rg 72.00 408.30 Td /F1 11 Tf (El gr\341fico del coseno es el del seno desplazado ) Tj /F3 11 Tf (p) Tj /F1 11 Tf (/2 hacia la izquierda.) Tj ET
+BT 0.310 0.270 0.900 rg 56.00 370.00 Td /F2 14 Tf (Ejemplo resuelto) Tj ET
+0.950 0.950 1.000 rg 56 305.55000000000007 500 58.45 re f
+0.310 0.270 0.900 rg 56 305.55000000000007 3 58.45 re f
+BT 0.310 0.270 0.900 rg 70.00 336.78 Td /F2 10.5 Tf (Problema) Tj ET
+BT 0.060 0.090 0.160 rg 70.00 317.55 Td /F1 10.5 Tf (Determina la amplitud, el per\355odo y el valor m\341ximo de f\(x\) = 3sen\(2x\) + 1.) Tj ET
+0.950 0.950 1.000 rg 56 235.10000000000008 500 58.45 re f
+0.310 0.270 0.900 rg 56 235.10000000000008 3 58.45 re f
+BT 0.310 0.270 0.900 rg 70.00 266.33 Td /F2 10.5 Tf (Soluci\363n) Tj ET
+BT 0.060 0.090 0.160 rg 70.00 247.10 Td /F1 10.5 Tf (Amplitud 3, per\355odo 2) Tj /F3 10.5 Tf (p) Tj /F1 10.5 Tf (/2 = ) Tj /F3 10.5 Tf (p) Tj /F1 10.5 Tf ( y m\341ximo 1 + 3 = 4.) Tj ET
+BT 0.310 0.270 0.900 rg 56.00 192.80 Td /F2 14 Tf (Consejo) Tj ET
+0.950 0.950 1.000 rg 56 147.57500000000007 500 39.225 re f
+0.310 0.270 0.900 rg 56 147.57500000000007 3 39.225 re f
+BT 0.060 0.090 0.160 rg 70.00 159.58 Td /F1 10.5 Tf (La amplitud es la mitad de la distancia entre el m\341ximo y el m\355nimo.) Tj ET
+BT 0.310 0.270 0.900 rg 56.00 105.28 Td /F2 14 Tf (Para seguir practicando) Tj ET
+BT 0.060 0.090 0.160 rg 56.00 83.33 Td /F1 11 Tf (Descarga el PDF de ejercicios de este tema, revisa los videos en Aula Click y luego resuelve la) Tj ET
+BT 0.060 0.090 0.160 rg 56.00 67.38 Td /F1 11 Tf (ejercitaci\363n en l\355nea para medir tu avance.) Tj ET
+0.880 0.900 0.940 RG 0.8 w 56 44 m 556 44 l S
+BT 0.390 0.450 0.550 rg 56.00 30.00 Td /F1 8.5 Tf (Aula Click \267 Material de preparaci\363n PAES) Tj ET
+BT 0.390 0.450 0.550 rg 503.55 30.00 Td /F1 8.5 Tf (P\341gina 1 de 1) Tj ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 7 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> >>
+endobj
+xref
+0 9
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000121 00000 n 
+0000000218 00000 n 
+0000000320 00000 n 
+0000000387 00000 n 
+0000000473 00000 n 
+0000004426 00000 n 
+trailer
+<< /Size 9 /Root 1 0 R /Info 6 0 R >>
+startxref
+4572
+%%EOF

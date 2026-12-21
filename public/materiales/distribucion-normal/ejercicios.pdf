@@ -1,0 +1,189 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [8 0 R 10 0 R 12 0 R] /Count 3 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Symbol >>
+endobj
+6 0 obj
+<< /Title (Ejercicios: Distribuci\363n normal) /Producer (Aula Click) >>
+endobj
+7 0 obj
+<< /Length 4344 >>
+stream
+0.310 0.270 0.900 rg 0 682 612 110 re f
+BT 0.880 0.900 1.000 rg 56.00 746.00 Td /F1 10 Tf (MATEM\301TICA \267 EJERCITACI\323N TIPO PAES) Tj ET
+BT 1.000 1.000 1.000 rg 56.00 720.00 Td /F2 20 Tf (Ejercicios: Distribuci\363n normal) Tj ET
+BT 0.390 0.450 0.550 rg 56.00 635.50 Td /F2 10 Tf (M2 \267 Probabilidad y estad\355stica \267 Modelos probabil\355sticos) Tj ET
+0.950 0.950 1.000 rg 56 557.825 500 73.67500000000001 re f
+0.310 0.270 0.900 rg 56 557.825 3 73.67500000000001 re f
+BT 0.310 0.270 0.900 rg 70.00 604.27 Td /F2 10.5 Tf (Instrucciones) Tj ET
+BT 0.060 0.090 0.160 rg 70.00 585.05 Td /F1 10.5 Tf (Este documento contiene 8 preguntas de selecci\363n m\372ltiple con 4 alternativas. Solo una es correcta.) Tj ET
+BT 0.060 0.090 0.160 rg 70.00 569.82 Td /F1 10.5 Tf (Resp\363ndelas sin mirar la pauta y luego revisa tus resultados en la \372ltima p\341gina.) Tj ET
+BT 0.310 0.270 0.900 rg 56.00 515.53 Td /F2 14 Tf (Preguntas) Tj ET
+BT 0.310 0.270 0.900 rg 56.00 493.58 Td /F2 11 Tf (1.) Tj ET
+BT 0.060 0.090 0.160 rg 78.00 493.58 Td /F1 11 Tf (Una variable tiene distribuci\363n normal de media 50 y desviaci\363n est\341ndar 4. \277Cu\341l es el valor Z) Tj ET
+BT 0.060 0.090 0.160 rg 78.00 477.63 Td /F1 11 Tf (de x = 58?) Tj ET
+BT 0.060 0.090 0.160 rg 82.00 458.68 Td /F2 11 Tf (A\)) Tj ET
+BT 0.060 0.090 0.160 rg 104.00 458.68 Td /F1 11 Tf (2) Tj ET
+BT 0.060 0.090 0.160 rg 82.00 442.73 Td /F2 11 Tf (B\)) Tj ET
+BT 0.060 0.090 0.160 rg 104.00 442.73 Td /F1 11 Tf (0,5) Tj ET
+BT 0.060 0.090 0.160 rg 82.00 426.78 Td /F2 11 Tf (C\)) Tj ET
+BT 0.060 0.090 0.160 rg 104.00 426.78 Td /F1 11 Tf (4) Tj ET
+BT 0.060 0.090 0.160 rg 82.00 410.83 Td /F2 11 Tf (D\)) Tj ET
+BT 0.060 0.090 0.160 rg 104.00 410.83 Td /F1 11 Tf (8) Tj ET
+BT 0.310 0.270 0.900 rg 56.00 380.88 Td /F2 11 Tf (2.) Tj ET
+BT 0.060 0.090 0.160 rg 78.00 380.88 Td /F1 11 Tf (En una distribuci\363n normal, \277qu\351 porcentaje de los datos es mayor que la media?) Tj ET
+BT 0.060 0.090 0.160 rg 82.00 361.93 Td /F2 11 Tf (A\)) Tj ET
+BT 0.060 0.090 0.160 rg 104.00 361.93 Td /F1 11 Tf (95%) Tj ET
+BT 0.060 0.090 0.160 rg 82.00 345.98 Td /F2 11 Tf (B\)) Tj ET
+BT 0.060 0.090 0.160 rg 104.00 345.98 Td /F1 11 Tf (34%) Tj ET
+BT 0.060 0.090 0.160 rg 82.00 330.03 Td /F2 11 Tf (C\)) Tj ET
+BT 0.060 0.090 0.160 rg 104.00 330.03 Td /F1 11 Tf (68%) Tj ET
+BT 0.060 0.090 0.160 rg 82.00 314.08 Td /F2 11 Tf (D\)) Tj ET
+BT 0.060 0.090 0.160 rg 104.00 314.08 Td /F1 11 Tf (50%) Tj ET
+BT 0.310 0.270 0.900 rg 56.00 284.13 Td /F2 11 Tf (3.) Tj ET
+BT 0.060 0.090 0.160 rg 78.00 284.13 Td /F1 11 Tf (Los puntajes de una prueba tienen distribuci\363n normal de media 500 y desviaci\363n est\341ndar 100.) Tj ET
+BT 0.060 0.090 0.160 rg 78.00 268.18 Td /F1 11 Tf (\277Qu\351 porcentaje aproximado est\341 entre 300 y 700?) Tj ET
+BT 0.060 0.090 0.160 rg 82.00 249.23 Td /F2 11 Tf (A\)) Tj ET
+BT 0.060 0.090 0.160 rg 104.00 249.23 Td /F1 11 Tf (50%) Tj ET
+BT 0.060 0.090 0.160 rg 82.00 233.28 Td /F2 11 Tf (B\)) Tj ET
+BT 0.060 0.090 0.160 rg 104.00 233.28 Td /F1 11 Tf (99,7%) Tj ET
+BT 0.060 0.090 0.160 rg 82.00 217.33 Td /F2 11 Tf (C\)) Tj ET
+BT 0.060 0.090 0.160 rg 104.00 217.33 Td /F1 11 Tf (95%) Tj ET
+BT 0.060 0.090 0.160 rg 82.00 201.38 Td /F2 11 Tf (D\)) Tj ET
+BT 0.060 0.090 0.160 rg 104.00 201.38 Td /F1 11 Tf (68%) Tj ET
+BT 0.310 0.270 0.900 rg 56.00 171.43 Td /F2 11 Tf (4.) Tj ET
+BT 0.060 0.090 0.160 rg 78.00 171.43 Td /F1 11 Tf (El tiempo de espera de 1.000 personas es normal, de media 20 y desviaci\363n est\341ndar 5 minutos.) Tj ET
+BT 0.060 0.090 0.160 rg 78.00 155.48 Td /F1 11 Tf (\277Cu\341ntas esperan aproximadamente entre 15 y 25 minutos?) Tj ET
+BT 0.060 0.090 0.160 rg 82.00 136.53 Td /F2 11 Tf (A\)) Tj ET
+BT 0.060 0.090 0.160 rg 104.00 136.53 Td /F1 11 Tf (680) Tj ET
+BT 0.060 0.090 0.160 rg 82.00 120.58 Td /F2 11 Tf (B\)) Tj ET
+BT 0.060 0.090 0.160 rg 104.00 120.58 Td /F1 11 Tf (500) Tj ET
+BT 0.060 0.090 0.160 rg 82.00 104.63 Td /F2 11 Tf (C\)) Tj ET
+BT 0.060 0.090 0.160 rg 104.00 104.63 Td /F1 11 Tf (340) Tj ET
+BT 0.060 0.090 0.160 rg 82.00 88.68 Td /F2 11 Tf (D\)) Tj ET
+BT 0.060 0.090 0.160 rg 104.00 88.68 Td /F1 11 Tf (950) Tj ET
+0.880 0.900 0.940 RG 0.8 w 56 44 m 556 44 l S
+BT 0.390 0.450 0.550 rg 56.00 30.00 Td /F1 8.5 Tf (Aula Click \267 Material de preparaci\363n PAES) Tj ET
+BT 0.390 0.450 0.550 rg 503.55 30.00 Td /F1 8.5 Tf (P\341gina 1 de 3) Tj ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 7 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> >>
+endobj
+9 0 obj
+<< /Length 3664 >>
+stream
+BT 0.390 0.450 0.550 rg 56.00 756.00 Td /F1 9 Tf (Ejercicios: Distribuci\363n normal) Tj ET
+0.880 0.900 0.940 RG 0.8 w 56 748 m 556 748 l S
+BT 0.310 0.270 0.900 rg 56.00 706.05 Td /F2 11 Tf (5.) Tj ET
+BT 0.060 0.090 0.160 rg 78.00 706.05 Td /F1 11 Tf (Dos curvas normales tienen igual media, pero la segunda tiene mayor desviaci\363n est\341ndar. La) Tj ET
+BT 0.060 0.090 0.160 rg 78.00 690.10 Td /F1 11 Tf (segunda es:) Tj ET
+BT 0.060 0.090 0.160 rg 82.00 671.15 Td /F2 11 Tf (A\)) Tj ET
+BT 0.060 0.090 0.160 rg 104.00 671.15 Td /F1 11 Tf (igual a la primera) Tj ET
+BT 0.060 0.090 0.160 rg 82.00 655.20 Td /F2 11 Tf (B\)) Tj ET
+BT 0.060 0.090 0.160 rg 104.00 655.20 Td /F1 11 Tf (m\341s alta y angosta) Tj ET
+BT 0.060 0.090 0.160 rg 82.00 639.25 Td /F2 11 Tf (C\)) Tj ET
+BT 0.060 0.090 0.160 rg 104.00 639.25 Td /F1 11 Tf (m\341s baja y ancha) Tj ET
+BT 0.060 0.090 0.160 rg 82.00 623.30 Td /F2 11 Tf (D\)) Tj ET
+BT 0.060 0.090 0.160 rg 104.00 623.30 Td /F1 11 Tf (asim\351trica) Tj ET
+BT 0.310 0.270 0.900 rg 56.00 593.35 Td /F2 11 Tf (6.) Tj ET
+BT 0.060 0.090 0.160 rg 78.00 593.35 Td /F1 11 Tf (Usando la regla emp\355rica, \277qu\351 porcentaje aproximado supera ) Tj /F3 11 Tf (m) Tj /F1 11 Tf ( + ) Tj /F3 11 Tf (s) Tj /F1 11 Tf (?) Tj ET
+BT 0.060 0.090 0.160 rg 82.00 574.40 Td /F2 11 Tf (A\)) Tj ET
+BT 0.060 0.090 0.160 rg 104.00 574.40 Td /F1 11 Tf (16%) Tj ET
+BT 0.060 0.090 0.160 rg 82.00 558.45 Td /F2 11 Tf (B\)) Tj ET
+BT 0.060 0.090 0.160 rg 104.00 558.45 Td /F1 11 Tf (34%) Tj ET
+BT 0.060 0.090 0.160 rg 82.00 542.50 Td /F2 11 Tf (C\)) Tj ET
+BT 0.060 0.090 0.160 rg 104.00 542.50 Td /F1 11 Tf (68%) Tj ET
+BT 0.060 0.090 0.160 rg 82.00 526.55 Td /F2 11 Tf (D\)) Tj ET
+BT 0.060 0.090 0.160 rg 104.00 526.55 Td /F1 11 Tf (32%) Tj ET
+BT 0.310 0.270 0.900 rg 56.00 496.60 Td /F2 11 Tf (7.) Tj ET
+BT 0.060 0.090 0.160 rg 78.00 496.60 Td /F1 11 Tf (Ana obtuvo Z = 1,5 en una prueba y Z = 0,8 en otra, ambas con distribuci\363n normal. Relativo a) Tj ET
+BT 0.060 0.090 0.160 rg 78.00 480.65 Td /F1 11 Tf (cada grupo:) Tj ET
+BT 0.060 0.090 0.160 rg 82.00 461.70 Td /F2 11 Tf (A\)) Tj ET
+BT 0.060 0.090 0.160 rg 104.00 461.70 Td /F1 11 Tf (no se puede comparar) Tj ET
+BT 0.060 0.090 0.160 rg 82.00 445.75 Td /F2 11 Tf (B\)) Tj ET
+BT 0.060 0.090 0.160 rg 104.00 445.75 Td /F1 11 Tf (le fue mejor en la segunda) Tj ET
+BT 0.060 0.090 0.160 rg 82.00 429.80 Td /F2 11 Tf (C\)) Tj ET
+BT 0.060 0.090 0.160 rg 104.00 429.80 Td /F1 11 Tf (le fue mejor en la primera) Tj ET
+BT 0.060 0.090 0.160 rg 82.00 413.85 Td /F2 11 Tf (D\)) Tj ET
+BT 0.060 0.090 0.160 rg 104.00 413.85 Td /F1 11 Tf (le fue igual) Tj ET
+BT 0.310 0.270 0.900 rg 56.00 383.90 Td /F2 11 Tf (8.) Tj ET
+BT 0.060 0.090 0.160 rg 78.00 383.90 Td /F1 11 Tf (\277Qu\351 variable se modela mejor con una distribuci\363n normal?) Tj ET
+BT 0.060 0.090 0.160 rg 82.00 364.95 Td /F2 11 Tf (A\)) Tj ET
+BT 0.060 0.090 0.160 rg 104.00 364.95 Td /F1 11 Tf (El peso de los reci\351n nacidos de una poblaci\363n) Tj ET
+BT 0.060 0.090 0.160 rg 82.00 349.00 Td /F2 11 Tf (B\)) Tj ET
+BT 0.060 0.090 0.160 rg 104.00 349.00 Td /F1 11 Tf (El d\355a de la semana de un nacimiento) Tj ET
+BT 0.060 0.090 0.160 rg 82.00 333.05 Td /F2 11 Tf (C\)) Tj ET
+BT 0.060 0.090 0.160 rg 104.00 333.05 Td /F1 11 Tf (La cantidad de caras en un lanzamiento) Tj ET
+BT 0.060 0.090 0.160 rg 82.00 317.10 Td /F2 11 Tf (D\)) Tj ET
+BT 0.060 0.090 0.160 rg 104.00 317.10 Td /F1 11 Tf (El resultado de lanzar un dado) Tj ET
+0.880 0.900 0.940 RG 0.8 w 56 44 m 556 44 l S
+BT 0.390 0.450 0.550 rg 56.00 30.00 Td /F1 8.5 Tf (Aula Click \267 Material de preparaci\363n PAES) Tj ET
+BT 0.390 0.450 0.550 rg 503.55 30.00 Td /F1 8.5 Tf (P\341gina 2 de 3) Tj ET
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 9 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> >>
+endobj
+11 0 obj
+<< /Length 2018 >>
+stream
+BT 0.390 0.450 0.550 rg 56.00 756.00 Td /F1 9 Tf (Ejercicios: Distribuci\363n normal) Tj ET
+0.880 0.900 0.940 RG 0.8 w 56 748 m 556 748 l S
+BT 0.310 0.270 0.900 rg 56.00 691.70 Td /F2 14 Tf (Pauta de respuestas) Tj ET
+BT 0.060 0.090 0.160 rg 56.00 669.75 Td /F2 11 Tf (1. Alternativa A) Tj ET
+BT 0.200 0.250 0.330 rg 72.00 654.52 Td /F1 10.5 Tf (\(58 ) Tj /F3 10.5 Tf (-) Tj /F1 10.5 Tf ( 50\)/4 = 2.) Tj ET
+BT 0.060 0.090 0.160 rg 56.00 632.57 Td /F2 11 Tf (2. Alternativa D) Tj ET
+BT 0.200 0.250 0.330 rg 72.00 617.35 Td /F1 10.5 Tf (La curva es sim\351trica respecto de la media.) Tj ET
+BT 0.060 0.090 0.160 rg 56.00 595.40 Td /F2 11 Tf (3. Alternativa C) Tj ET
+BT 0.200 0.250 0.330 rg 72.00 580.17 Td /F1 10.5 Tf (Corresponde a ) Tj /F3 10.5 Tf (m) Tj /F1 10.5 Tf ( ) Tj /F3 10.5 Tf (\261) Tj /F1 10.5 Tf ( 2) Tj /F3 10.5 Tf (s) Tj /F1 10.5 Tf (.) Tj ET
+BT 0.060 0.090 0.160 rg 56.00 558.22 Td /F2 11 Tf (4. Alternativa A) Tj ET
+BT 0.200 0.250 0.330 rg 72.00 543.00 Td /F1 10.5 Tf (El 68% de 1.000.) Tj ET
+BT 0.060 0.090 0.160 rg 56.00 521.05 Td /F2 11 Tf (5. Alternativa C) Tj ET
+BT 0.200 0.250 0.330 rg 72.00 505.82 Td /F1 10.5 Tf (Los datos est\341n m\341s dispersos y el \341rea sigue siendo 1.) Tj ET
+BT 0.060 0.090 0.160 rg 56.00 483.87 Td /F2 11 Tf (6. Alternativa A) Tj ET
+BT 0.200 0.250 0.330 rg 72.00 468.65 Td /F1 10.5 Tf (\(100 ) Tj /F3 10.5 Tf (-) Tj /F1 10.5 Tf ( 68\)/2 = 16.) Tj ET
+BT 0.060 0.090 0.160 rg 56.00 446.70 Td /F2 11 Tf (7. Alternativa C) Tj ET
+BT 0.200 0.250 0.330 rg 72.00 431.47 Td /F1 10.5 Tf (El valor Z permite comparar posiciones en distribuciones distintas.) Tj ET
+BT 0.060 0.090 0.160 rg 56.00 409.52 Td /F2 11 Tf (8. Alternativa A) Tj ET
+BT 0.200 0.250 0.330 rg 72.00 394.30 Td /F1 10.5 Tf (Es continua y se concentra alrededor de una media.) Tj ET
+0.880 0.900 0.940 RG 0.8 w 56 44 m 556 44 l S
+BT 0.390 0.450 0.550 rg 56.00 30.00 Td /F1 8.5 Tf (Aula Click \267 Material de preparaci\363n PAES) Tj ET
+BT 0.390 0.450 0.550 rg 503.55 30.00 Td /F1 8.5 Tf (P\341gina 3 de 3) Tj ET
+endstream
+endobj
+12 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 11 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> >>
+endobj
+xref
+0 13
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000135 00000 n 
+0000000232 00000 n 
+0000000334 00000 n 
+0000000401 00000 n 
+0000000489 00000 n 
+0000004885 00000 n 
+0000005031 00000 n 
+0000008747 00000 n 
+0000008894 00000 n 
+0000010965 00000 n 
+trailer
+<< /Size 13 /Root 1 0 R /Info 6 0 R >>
+startxref
+11113
+%%EOF

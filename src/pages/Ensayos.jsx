@@ -4,9 +4,12 @@ import { useAuth } from '../hooks/useAuth'
 import { getAsignaturasPorCurso } from '../services/contentService'
 import { contarBanco, getEnsayosPasados } from '../services/ensayoService'
 import { formatoTiempo } from '../components/EnsayoRevision'
+import { PRUEBAS_PAES, segundosSugeridos } from '../data/pruebasPaes'
 import Loading from '../components/Loading'
 
 const CANTIDADES = [10, 20, 30, 45]
+const OPCIONES_PAES = Object.entries(PRUEBAS_PAES).map(([clave, p]) => ({ valor: `paes:${clave}`, nombre: p.nombre }))
+const ASIGNATURAS_CON_PAES = new Set(Object.values(PRUEBAS_PAES).map((p) => p.idAsignatura))
 
 function formatoFecha(iso) {
   return new Date(iso).toLocaleString('es-CL', { dateStyle: 'medium', timeStyle: 'short' })
@@ -33,7 +36,10 @@ export default function Ensayos() {
         getEnsayosPasados(usuarioDb.id),
       ])
 
-      const lista = (asignaturas || []).map((a) => ({ valor: `asignatura:${a.id}`, nombre: a.nombre }))
+      // Las asignaturas que tienen prueba PAES ya aparecen en el primer grupo de opciones.
+      const lista = (asignaturas || [])
+        .filter((a) => !ASIGNATURAS_CON_PAES.has(a.id))
+        .map((a) => ({ valor: `asignatura:${a.id}`, nombre: a.nombre }))
       if (perfil.especialidades_tp) {
         lista.unshift({
           valor: `especialidad:${perfil.especialidades_tp.id}`,
@@ -41,7 +47,7 @@ export default function Ensayos() {
         })
       }
       setOpciones(lista)
-      setFuente((actual) => actual || lista[0]?.valor || '')
+      setFuente((actual) => actual || OPCIONES_PAES[0].valor)
       setPasados(historial || [])
       if (error) setErrorHistorial('No se pudo cargar tu historial de ensayos.')
       setCargando(false)
@@ -54,7 +60,7 @@ export default function Ensayos() {
     let vigente = true
     setDisponibles(null)
     const [tipo, id] = fuente.split(':')
-    contarBanco(tipo, Number(id)).then(({ count }) => {
+    contarBanco(tipo, tipo === 'paes' ? id : Number(id)).then(({ count }) => {
       if (vigente) setDisponibles(count)
     })
     return () => { vigente = false }
@@ -63,7 +69,10 @@ export default function Ensayos() {
   if (cargando) return <Loading text="Cargando ensayos..." />
 
   const maximo = disponibles ?? 0
-  const cantidadFinal = Math.min(cantidad, maximo)
+  const prueba = fuente.startsWith('paes:') ? PRUEBAS_PAES[fuente.slice(5)] : null
+  const cantidades = prueba ? [10, 20, 30, prueba.preguntas] : CANTIDADES
+  const elegida = cantidades.includes(cantidad) ? cantidad : cantidades[cantidades.length - 1]
+  const cantidadFinal = Math.min(elegida, maximo)
   const promedio = pasados.length
     ? Math.round(pasados.reduce((s, e) => s + e.puntaje, 0) / pasados.length)
     : 0
@@ -80,7 +89,7 @@ export default function Ensayos() {
       <div className="page-header">
         <span className="page-eyebrow">Practica como en la prueba real</span>
         <h1>Ensayos</h1>
-        <p>Crea un ensayo con preguntas al azar, revisa cuáles tuviste buenas y malas, y aprende de la explicación de cada error.</p>
+        <p>Elige una prueba PAES, rinde un ensayo corto o completo, revisa cuáles tuviste buenas y malas, y aprende de la explicación de cada error.</p>
       </div>
 
       <form className="ensayo-crear" onSubmit={comenzar}>
@@ -88,11 +97,20 @@ export default function Ensayos() {
 
         <div className="ensayo-crear-campos">
           <div className="field">
-            <label htmlFor="fuente">Asignatura</label>
+            <label htmlFor="fuente">Prueba</label>
             <select id="fuente" value={fuente} onChange={(e) => setFuente(e.target.value)} required>
-              {opciones.map((o) => (
-                <option key={o.valor} value={o.valor}>{o.nombre}</option>
-              ))}
+              <optgroup label="Pruebas PAES">
+                {OPCIONES_PAES.map((o) => (
+                  <option key={o.valor} value={o.valor}>{o.nombre}</option>
+                ))}
+              </optgroup>
+              {opciones.length > 0 && (
+                <optgroup label="Otros ensayos">
+                  {opciones.map((o) => (
+                    <option key={o.valor} value={o.valor}>{o.nombre}</option>
+                  ))}
+                </optgroup>
+              )}
             </select>
             {perfil?.area === 'Técnico Profesional' && !perfil.especialidades_tp && (
               <small>
@@ -104,16 +122,16 @@ export default function Ensayos() {
           <fieldset className="field ensayo-cantidad">
             <legend>Cantidad de preguntas</legend>
             <div className="ensayo-cantidad-opciones">
-              {CANTIDADES.map((n) => (
-                <label key={n} className={`ensayo-chip ${cantidad === n ? 'activo' : ''} ${disponibles !== null && n > maximo && n !== CANTIDADES[0] ? 'limitado' : ''}`}>
+              {cantidades.map((n) => (
+                <label key={n} className={`ensayo-chip ${elegida === n ? 'activo' : ''} ${disponibles !== null && n > maximo && n !== cantidades[0] ? 'limitado' : ''}`}>
                   <input
                     type="radio"
                     name="cantidad"
                     value={n}
-                    checked={cantidad === n}
+                    checked={elegida === n}
                     onChange={() => setCantidad(n)}
                   />
-                  {n}
+                  {prueba?.preguntas === n ? `Completo (${n})` : n}
                 </label>
               ))}
             </div>
@@ -121,8 +139,8 @@ export default function Ensayos() {
               {disponibles === null
                 ? 'Contando preguntas disponibles...'
                 : disponibles === 0
-                  ? 'Esta asignatura aún no tiene preguntas.'
-                  : `Hay ${disponibles} preguntas disponibles; tu ensayo tendrá ${cantidadFinal}.`}
+                  ? 'Este ensayo aún no tiene preguntas.'
+                  : `Hay ${disponibles} preguntas disponibles; tu ensayo tendrá ${cantidadFinal}${prueba ? ` y un tiempo sugerido de ${formatoTiempo(segundosSugeridos(prueba, cantidadFinal))}` : ''}.`}
             </small>
           </fieldset>
         </div>

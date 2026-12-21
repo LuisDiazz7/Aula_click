@@ -33,6 +33,10 @@ export default function TemarioPaes({ asignatura }) {
               <span className={`paes-tipo paes-tipo--${prueba.tipo.toLowerCase()}`}>{prueba.tipo}</span>
               <span className="paes-cobertura">{cubiertos} de {total} contenidos con material</span>
             </header>
+            <p className="paes-detalle">
+              {prueba.formato}. {prueba.detalle}{' '}
+              <a href={prueba.fuente} target="_blank" rel="noreferrer">Temario oficial DEMRE, Admisión 2027</a>
+            </p>
 
             <div className="paes-ejes">
               {prueba.ejes.map((eje) => (

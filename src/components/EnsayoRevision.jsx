@@ -1,13 +1,15 @@
 import { useState } from 'react'
 import { IconCheck, IconX } from '../utils/icons'
+import TextoLectura from './TextoLectura'
 
 const LETRAS = ['A', 'B', 'C', 'D']
 
 export function formatoTiempo(segundos) {
   if (!Number.isFinite(segundos)) return '—'
-  const m = Math.floor(segundos / 60)
-  const s = segundos % 60
-  return `${m}:${String(s).padStart(2, '0')}`
+  const h = Math.floor(segundos / 3600)
+  const m = Math.floor((segundos % 3600) / 60)
+  const s = String(segundos % 60).padStart(2, '0')
+  return h ? `${h}:${String(m).padStart(2, '0')}:${s}` : `${m}:${s}`
 }
 
 function mensaje(pct) {
@@ -31,6 +33,7 @@ function Pregunta({ r }) {
           {r.es_correcta ? 'Buena' : dada ? 'Mala' : 'Sin responder'}
         </span>
       </div>
+      <TextoLectura lectura={r.lecturas} />
       <h3>{r.enunciado}</h3>
 
       <ul className="ensayo-alternativas">

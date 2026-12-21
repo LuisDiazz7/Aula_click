@@ -1,0 +1,83 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [8 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Symbol >>
+endobj
+6 0 obj
+<< /Title (Gu\355a: Distribuci\363n normal) /Producer (Aula Click) >>
+endobj
+7 0 obj
+<< /Length 4581 >>
+stream
+0.310 0.270 0.900 rg 0 682 612 110 re f
+BT 0.880 0.900 1.000 rg 56.00 746.00 Td /F1 10 Tf (MATEM\301TICA \267 GU\315A DE ESTUDIO) Tj ET
+BT 1.000 1.000 1.000 rg 56.00 720.00 Td /F2 20 Tf (Gu\355a: Distribuci\363n normal) Tj ET
+BT 0.390 0.450 0.550 rg 56.00 635.50 Td /F2 10 Tf (M2 \267 Probabilidad y estad\355stica \267 Modelos probabil\355sticos) Tj ET
+BT 0.310 0.270 0.900 rg 56.00 601.20 Td /F2 14 Tf (\277De qu\351 trata?) Tj ET
+BT 0.060 0.090 0.160 rg 56.00 579.25 Td /F1 11 Tf (La distribuci\363n normal describe variables continuas, como estaturas o errores de medici\363n, cuyos) Tj ET
+BT 0.060 0.090 0.160 rg 56.00 563.30 Td /F1 11 Tf (valores se concentran alrededor de la media formando una curva con forma de campana.) Tj ET
+BT 0.310 0.270 0.900 rg 56.00 525.00 Td /F2 14 Tf (Conceptos clave) Tj ET
+BT 0.310 0.270 0.900 rg 58.00 503.05 Td /F1 11 Tf (\225) Tj ET
+BT 0.060 0.090 0.160 rg 72.00 503.05 Td /F1 11 Tf (Se anota N\() Tj /F3 11 Tf (m) Tj /F1 11 Tf (, ) Tj /F3 11 Tf (s) Tj /F1 11 Tf (\), con media ) Tj /F3 11 Tf (m) Tj /F1 11 Tf ( y desviaci\363n est\341ndar ) Tj /F3 11 Tf (s) Tj /F1 11 Tf (. La curva es sim\351trica respecto de ) Tj /F3 11 Tf (m) Tj /F1 11 Tf (.) Tj ET
+BT 0.310 0.270 0.900 rg 58.00 484.10 Td /F1 11 Tf (\225) Tj ET
+BT 0.060 0.090 0.160 rg 72.00 484.10 Td /F1 11 Tf (En una normal coinciden la media, la mediana y la moda.) Tj ET
+BT 0.310 0.270 0.900 rg 58.00 465.15 Td /F1 11 Tf (\225) Tj ET
+BT 0.060 0.090 0.160 rg 72.00 465.15 Td /F1 11 Tf (El \341rea total bajo la curva es 1: el 50% de los datos est\341 a cada lado de la media.) Tj ET
+BT 0.310 0.270 0.900 rg 58.00 446.20 Td /F1 11 Tf (\225) Tj ET
+BT 0.060 0.090 0.160 rg 72.00 446.20 Td /F1 11 Tf (Regla emp\355rica: entre ) Tj /F3 11 Tf (m) Tj /F1 11 Tf ( ) Tj /F3 11 Tf (-) Tj /F1 11 Tf ( ) Tj /F3 11 Tf (s) Tj /F1 11 Tf ( y ) Tj /F3 11 Tf (m) Tj /F1 11 Tf ( + ) Tj /F3 11 Tf (s) Tj /F1 11 Tf ( est\341 cerca del 68% de los datos; a 2) Tj /F3 11 Tf (s) Tj /F1 11 Tf (, el 95%; a 3) Tj /F3 11 Tf (s) Tj /F1 11 Tf (, el 99,7%.) Tj ET
+BT 0.310 0.270 0.900 rg 58.00 427.25 Td /F1 11 Tf (\225) Tj ET
+BT 0.060 0.090 0.160 rg 72.00 427.25 Td /F1 11 Tf (Tipificaci\363n: Z = \(X ) Tj /F3 11 Tf (-) Tj /F1 11 Tf ( ) Tj /F3 11 Tf (m) Tj /F1 11 Tf (\)/) Tj /F3 11 Tf (s) Tj /F1 11 Tf ( indica a cu\341ntas desviaciones de la media est\341 un dato.) Tj ET
+BT 0.310 0.270 0.900 rg 58.00 408.30 Td /F1 11 Tf (\225) Tj ET
+BT 0.060 0.090 0.160 rg 72.00 408.30 Td /F1 11 Tf (Al aumentar ) Tj /F3 11 Tf (s) Tj /F1 11 Tf (, la curva se hace m\341s baja y ancha; al cambiar ) Tj /F3 11 Tf (m) Tj /F1 11 Tf (, se traslada.) Tj ET
+BT 0.310 0.270 0.900 rg 56.00 370.00 Td /F2 14 Tf (Ejemplo resuelto) Tj ET
+0.950 0.950 1.000 rg 56 305.55000000000007 500 58.45 re f
+0.310 0.270 0.900 rg 56 305.55000000000007 3 58.45 re f
+BT 0.310 0.270 0.900 rg 70.00 336.78 Td /F2 10.5 Tf (Problema) Tj ET
+BT 0.060 0.090 0.160 rg 70.00 317.55 Td /F1 10.5 Tf (Las estaturas de un grupo siguen una N\(170, 6\), en cm. \277Qu\351 porcentaje mide entre 164 y 176 cm?) Tj ET
+0.950 0.950 1.000 rg 56 235.10000000000008 500 58.45 re f
+0.310 0.270 0.900 rg 56 235.10000000000008 3 58.45 re f
+BT 0.310 0.270 0.900 rg 70.00 266.33 Td /F2 10.5 Tf (Soluci\363n) Tj ET
+BT 0.060 0.090 0.160 rg 70.00 247.10 Td /F1 10.5 Tf (Ese intervalo es ) Tj /F3 10.5 Tf (m) Tj /F1 10.5 Tf ( ) Tj /F3 10.5 Tf (\261) Tj /F1 10.5 Tf ( ) Tj /F3 10.5 Tf (s) Tj /F1 10.5 Tf (; corresponde aproximadamente al 68%.) Tj ET
+BT 0.310 0.270 0.900 rg 56.00 192.80 Td /F2 14 Tf (Consejo) Tj ET
+0.950 0.950 1.000 rg 56 147.57500000000007 500 39.225 re f
+0.310 0.270 0.900 rg 56 147.57500000000007 3 39.225 re f
+BT 0.060 0.090 0.160 rg 70.00 159.58 Td /F1 10.5 Tf (Dibuja la campana y marca ) Tj /F3 10.5 Tf (m) Tj /F1 10.5 Tf (, ) Tj /F3 10.5 Tf (m) Tj /F1 10.5 Tf ( ) Tj /F3 10.5 Tf (\261) Tj /F1 10.5 Tf ( ) Tj /F3 10.5 Tf (s) Tj /F1 10.5 Tf ( y ) Tj /F3 10.5 Tf (m) Tj /F1 10.5 Tf ( ) Tj /F3 10.5 Tf (\261) Tj /F1 10.5 Tf ( 2) Tj /F3 10.5 Tf (s) Tj /F1 10.5 Tf ( antes de calcular.) Tj ET
+BT 0.310 0.270 0.900 rg 56.00 105.28 Td /F2 14 Tf (Para seguir practicando) Tj ET
+BT 0.060 0.090 0.160 rg 56.00 83.33 Td /F1 11 Tf (Descarga el PDF de ejercicios de este tema, revisa los videos en Aula Click y luego resuelve la) Tj ET
+BT 0.060 0.090 0.160 rg 56.00 67.38 Td /F1 11 Tf (ejercitaci\363n en l\355nea para medir tu avance.) Tj ET
+0.880 0.900 0.940 RG 0.8 w 56 44 m 556 44 l S
+BT 0.390 0.450 0.550 rg 56.00 30.00 Td /F1 8.5 Tf (Aula Click \267 Material de preparaci\363n PAES) Tj ET
+BT 0.390 0.450 0.550 rg 503.55 30.00 Td /F1 8.5 Tf (P\341gina 1 de 1) Tj ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 7 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> >>
+endobj
+xref
+0 9
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000121 00000 n 
+0000000218 00000 n 
+0000000320 00000 n 
+0000000387 00000 n 
+0000000472 00000 n 
+0000005105 00000 n 
+trailer
+<< /Size 9 /Root 1 0 R /Info 6 0 R >>
+startxref
+5251
+%%EOF
