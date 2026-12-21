@@ -6,11 +6,15 @@ import AuthField from '../components/auth/AuthField'
 import AuthAlert from '../components/auth/AuthAlert'
 import AuthSubmit from '../components/auth/AuthSubmit'
 import { IconLock } from '../utils/icons'
+import { enlaceRecuperacion } from '../services/supabase'
+import Loading from '../components/Loading'
 
 export default function RestablecerPassword() {
   const navigate = useNavigate()
   const [correo, setCorreo] = useState('')
   const [lista, setLista] = useState(false)
+  const [revisando, setRevisando] = useState(true)
+  const [vencido] = useState(enlaceRecuperacion.error === 'otp_expired')
   const [contrasena, setContrasena] = useState('')
   const [confirmacion, setConfirmacion] = useState('')
   const [error, setError] = useState('')
@@ -23,6 +27,9 @@ export default function RestablecerPassword() {
         setCorreo(session.user.email)
         setLista(true)
       }
+      // Ya se llegó a esta página: no hay que volver a redirigir aquí.
+      enlaceRecuperacion.activo = false
+      setRevisando(false)
     })()
   }, [])
 
@@ -45,11 +52,17 @@ export default function RestablecerPassword() {
     navigate('/login', { replace: true })
   }
 
+  if (revisando) return <Loading text="Revisando el enlace..." />
+
   if (!lista) {
     return (
       <AuthShell
-        title="Enlace no válido"
-        subtitle="El enlace de recuperación no es válido o ya fue utilizado."
+        title={vencido ? 'Enlace vencido' : 'Enlace no válido'}
+        subtitle={
+          vencido
+            ? 'El enlace venció o ya se usó. Cada enlace sirve una sola vez: pide uno nuevo y ábrelo apenas llegue.'
+            : 'El enlace de recuperación no es válido o ya fue utilizado.'
+        }
         footer={
           <Link className="auth-back" to="/recuperar-password">
             Solicitar un nuevo enlace

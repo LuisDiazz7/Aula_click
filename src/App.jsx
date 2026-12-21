@@ -1,4 +1,6 @@
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
+import { useEffect } from 'react'
+import { BrowserRouter, Routes, Route, Navigate, useLocation, useNavigate } from 'react-router-dom'
+import { enlaceRecuperacion } from './services/supabase'
 import { AuthProvider, useAuth } from './context/AuthContext'
 import { RequireAuth, RequireProfile, RedirectIfAuthed } from './components/ProtectedRoute'
 import Navbar from './components/Navbar'
@@ -71,10 +73,24 @@ function Shell() {
   )
 }
 
+// Lleva a crear la nueva contraseña cuando se entra con el enlace de recuperación,
+// aunque Supabase haya enviado al usuario a otra página de la app.
+function IrARestablecer() {
+  const navigate = useNavigate()
+  const { pathname } = useLocation()
+  useEffect(() => {
+    if (enlaceRecuperacion.activo && pathname !== '/restablecer-password') {
+      navigate('/restablecer-password', { replace: true })
+    }
+  }, [navigate, pathname])
+  return null
+}
+
 export default function App() {
   return (
     <BrowserRouter>
       <AuthProvider>
+        <IrARestablecer />
         <Routes>
           <Route path="/" element={<Landing />} />
           <Route path="*" element={<Shell />} />
