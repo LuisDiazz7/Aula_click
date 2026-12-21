@@ -4,6 +4,7 @@ import { useAuth } from '../hooks/useAuth'
 import { getEspecialidad } from '../services/tpService'
 import { actualizarPerfilEstudiante } from '../services/profileService'
 import Loading from '../components/Loading'
+import { agruparModulos, modulosAplicables, totalHoras } from '../utils/modulosTP'
 
 export default function DetalleEspecialidad() {
   const { id } = useParams()
@@ -14,6 +15,7 @@ export default function DetalleEspecialidad() {
   const [fallo, setFallo] = useState('')
   const [guardando, setGuardando] = useState(false)
   const [errorGuardar, setErrorGuardar] = useState('')
+  const [moduloGuardando, setModuloGuardando] = useState(null)
 
   useEffect(() => {
     ;(async () => {
@@ -42,6 +44,34 @@ export default function DetalleEspecialidad() {
   const esMia = perfil?.id_especialidad === esp.id
   const materias = esp.materias_tp || []
   const totalPreguntas = esp.preguntas_tp?.[0]?.count ?? 0
+  const horas = totalHoras(modulosAplicables(materias, esp.menciones_tp?.[0]?.id))
+  const misModulos = new Set(esMia ? perfil.modulos_tp || [] : [])
+  const puedeElegir = esMia && Array.isArray(perfil.modulos_tp)
+  const grupos = agruparModulos(materias, esp.menciones_tp || [])
+
+  // Guarda el perfil completo con otra lista de módulos elegidos.
+  async function guardarModulos(modulos) {
+    return actualizarPerfilEstudiante(perfil.id, {
+      nombre: perfil.nombre,
+      idCurso: perfil.id_curso,
+      area: perfil.area,
+      idEspecialidad: perfil.id_especialidad,
+      idMencion: perfil.id_mencion,
+      modulos,
+    })
+  }
+
+  async function alternarModulo(idModulo) {
+    setModuloGuardando(idModulo)
+    setErrorGuardar('')
+    const actuales = perfil.modulos_tp || []
+    const res = await guardarModulos(
+      actuales.includes(idModulo) ? actuales.filter((m) => m !== idModulo) : [...actuales, idModulo],
+    )
+    if (res.error) setErrorGuardar(res.error)
+    else await cargarPerfil(usuarioDb.id)
+    setModuloGuardando(null)
+  }
 
   async function elegirComoMia() {
     setGuardando(true)
@@ -52,6 +82,7 @@ export default function DetalleEspecialidad() {
       area: 'Técnico Profesional',
       idEspecialidad: esp.id,
       idMencion: null,
+      modulos: modulosAplicables(materias, null).map((m) => m.id),
     })
     if (res.error) setErrorGuardar(res.error)
     else await cargarPerfil(usuarioDb.id)
@@ -74,7 +105,8 @@ export default function DetalleEspecialidad() {
         <p>{esp.descripcion}</p>
 
         <dl className="rama-stats tp-stats">
-          <div><dt>Materias</dt><dd>{materias.length}</dd></div>
+          <div><dt>Módulos</dt><dd>{materias.length}</dd></div>
+          {horas > 0 && <div><dt>Horas</dt><dd>{horas.toLocaleString('es-CL')}</dd></div>}
           <div><dt>Menciones</dt><dd>{esp.menciones_tp?.length || '—'}</dd></div>
           <div><dt>Preguntas</dt><dd>{totalPreguntas}</dd></div>
         </dl>
@@ -100,24 +132,50 @@ export default function DetalleEspecialidad() {
 
       <section aria-labelledby="materias-titulo">
         <div className="ramas-head">
-          <h2 id="materias-titulo">Materias de la especialidad</h2>
-          <p>Lo que aprenderás en 3° y 4° medio</p>
+          <h2 id="materias-titulo">Módulos de la especialidad</h2>
+          <p>
+            Programa oficial del Mineduc para 3° y 4° medio.
+            {puedeElegir && ' Marca los módulos que quieres estudiar.'}
+          </p>
         </div>
 
         {materias.length === 0 ? (
-          <p className="empty-state">Esta especialidad aún no tiene materias cargadas.</p>
+          <p className="empty-state">Esta especialidad aún no tiene módulos cargados.</p>
         ) : (
-          <ol className="tp-materias">
-            {materias.map((m, i) => (
-              <li key={m.id} className="tp-materia">
-                <span className="rama-card-num">{String(i + 1).padStart(2, '0')}</span>
-                <div>
-                  <h3>{m.nombre}</h3>
-                  <p>{m.descripcion}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
+          grupos.map((g) => (
+            <div key={g.clave} className="tp-modulos-grupo">
+              <h3 className="tp-modulos-titulo">
+                {g.titulo}
+                {g.detalle && <span>{g.detalle}</span>}
+              </h3>
+              <ol className="tp-materias">
+                {g.modulos.map((m) => {
+                  const estudiando = misModulos.has(m.id)
+                  return (
+                    <li key={m.id} className={`tp-materia ${estudiando ? 'estudiando' : ''}`}>
+                      <span className="rama-card-num">{String(m.orden).padStart(2, '0')}</span>
+                      <div>
+                        <h4>{m.nombre}</h4>
+                        <p>{m.descripcion}</p>
+                        {m.horas && <span className="tp-materia-horas">{m.horas} horas pedagógicas</span>}
+                      </div>
+                      {puedeElegir && (
+                        <button
+                          type="button"
+                          className={`btn btn-sm ${estudiando ? 'btn-secondary' : 'btn-ghost'}`}
+                          aria-pressed={estudiando}
+                          disabled={moduloGuardando !== null}
+                          onClick={() => alternarModulo(m.id)}
+                        >
+                          {moduloGuardando === m.id ? 'Guardando...' : estudiando ? '✓ Estudiando' : 'Estudiar'}
+                        </button>
+                      )}
+                    </li>
+                  )
+                })}
+              </ol>
+            </div>
+          ))
         )}
       </section>
 

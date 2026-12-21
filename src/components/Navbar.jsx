@@ -5,7 +5,7 @@ import { signOut } from '../services/authService'
 import { IconBot } from '../utils/icons'
 
 export default function Navbar() {
-  const { user } = useAuth()
+  const { user, perfil } = useAuth()
   const navigate = useNavigate()
   const [open, setOpen] = useState(false)
 
@@ -21,12 +21,19 @@ export default function Navbar() {
   return (
     <header className="navbar">
       <div className="container navbar-inner">
-        <Link to={user ? '/inicio' : '/'} className="brand" onClick={() => setOpen(false)}>
+        <Link to={user ? (perfil ? '/inicio' : '/crear-perfil') : '/'} className="brand" onClick={() => setOpen(false)}>
           <span className="brand-logo">A</span>
           <span className="brand-name">Aula Click</span>
         </Link>
 
-        {user && (
+        {/* Mientras crea su perfil, el estudiante solo ve la opción de salir. */}
+        {user && !perfil && (
+          <button className="btn btn-ghost btn-sm" onClick={handleLogout}>
+            Salir
+          </button>
+        )}
+
+        {user && perfil && (
           <>
             <button
               className="nav-toggle"

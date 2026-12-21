@@ -46,7 +46,7 @@ export default function Especialidades() {
         <h1>Especialidades técnico-profesionales</h1>
         <p>
           {total} especialidades agrupadas en {sectores.length} sectores económicos. Se cursan en 3° y 4° medio,
-          después de la formación general común de 1° y 2° medio. Elige una para ver sus materias.
+          después de la formación general común de 1° y 2° medio. Elige una para ver sus módulos.
         </p>
       </div>
 

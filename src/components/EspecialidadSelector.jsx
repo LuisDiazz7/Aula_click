@@ -1,9 +1,11 @@
 import { useEffect, useMemo, useState } from 'react'
 import { getSectoresTP } from '../services/tpService'
+import ModulosSelector from './ModulosSelector'
 
-// Selector en cascada: sector económico → especialidad → mención (si la especialidad tiene).
-// `valor` = { idEspecialidad, idMencion }; `onChange` recibe el mismo formato.
-export default function EspecialidadSelector({ valor, onChange }) {
+// Selector en cascada: sector económico → especialidad → mención (si la especialidad tiene)
+// y, con `conModulos`, los módulos oficiales que el estudiante quiere estudiar.
+// `valor` = { idEspecialidad, idMencion, modulos }; `onChange` recibe el mismo formato.
+export default function EspecialidadSelector({ valor, onChange, conModulos = false }) {
   const [sectores, setSectores] = useState([])
   const [cargando, setCargando] = useState(true)
   const [fallo, setFallo] = useState('')
@@ -43,7 +45,7 @@ export default function EspecialidadSelector({ valor, onChange }) {
           value={idSector}
           onChange={(e) => {
             setIdSector(e.target.value)
-            onChange({ idEspecialidad: '', idMencion: '' })
+            onChange({ idEspecialidad: '', idMencion: '', modulos: [] })
           }}
           required
         >
@@ -60,7 +62,7 @@ export default function EspecialidadSelector({ valor, onChange }) {
           <select
             id="especialidad"
             value={valor.idEspecialidad}
-            onChange={(e) => onChange({ idEspecialidad: e.target.value, idMencion: '' })}
+            onChange={(e) => onChange({ idEspecialidad: e.target.value, idMencion: '', modulos: [] })}
             required
           >
             <option value="">Selecciona tu especialidad</option>
@@ -68,6 +70,7 @@ export default function EspecialidadSelector({ valor, onChange }) {
               <option key={e.id} value={e.id}>{e.nombre}</option>
             ))}
           </select>
+          {especialidad?.descripcion && <small>{especialidad.descripcion}</small>}
         </div>
       )}
 
@@ -86,6 +89,16 @@ export default function EspecialidadSelector({ valor, onChange }) {
           </select>
           <small>La mención se define en 4° medio; puedes dejarla para después.</small>
         </div>
+      )}
+
+      {conModulos && especialidad && (
+        <ModulosSelector
+          idEspecialidad={especialidad.id}
+          idMencion={valor.idMencion}
+          menciones={menciones}
+          valor={valor.modulos || []}
+          onChange={(modulos) => onChange({ ...valor, modulos })}
+        />
       )}
     </div>
   )

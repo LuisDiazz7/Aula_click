@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { useAuth } from '../hooks/useAuth'
 import { useProgreso } from '../hooks/useProgreso'
 import { getAsignaturasPorCurso } from '../services/contentService'
+import { getModulosEspecialidad } from '../services/tpService'
 import SubjectCard from '../components/SubjectCard'
 import Loading from '../components/Loading'
 
@@ -11,6 +12,21 @@ export default function Asignaturas() {
   const progreso = useProgreso(usuarioDb?.id)
   const [asignaturas, setAsignaturas] = useState([])
   const [cargando, setCargando] = useState(true)
+  const [misModulos, setMisModulos] = useState([])
+
+  // Nombres de los módulos técnico-profesionales que el estudiante eligió estudiar.
+  useEffect(() => {
+    const elegidos = perfil?.modulos_tp || []
+    if (perfil?.area !== 'Técnico Profesional' || !perfil.id_especialidad || !elegidos.length) {
+      setMisModulos([])
+      return
+    }
+    let vigente = true
+    getModulosEspecialidad(perfil.id_especialidad).then(({ data }) => {
+      if (vigente) setMisModulos((data || []).filter((m) => elegidos.includes(m.id)))
+    })
+    return () => { vigente = false }
+  }, [perfil])
 
   useEffect(() => {
     if (!perfil?.id_curso) {
@@ -45,18 +61,28 @@ export default function Asignaturas() {
                   Sector {perfil.especialidades_tp.sectores_tp?.nombre}
                   {perfil.menciones_tp ? ` · Mención ${perfil.menciones_tp.nombre}` : ''}
                 </p>
+                {misModulos.length > 0 && (
+                  <>
+                    <p className="tp-mis-modulos-titulo">Estudias {misModulos.length} módulos:</p>
+                    <ul className="tp-chips tp-mis-modulos">
+                      {misModulos.map((m) => (
+                        <li key={m.id} className="chip-chip">{m.nombre}</li>
+                      ))}
+                    </ul>
+                  </>
+                )}
               </>
             ) : (
               <>
                 <h2 id="tp-titulo">Elige tu especialidad</h2>
-                <p>Selecciona una de las 35 especialidades para ver sus materias y hacer ensayos.</p>
+                <p>Selecciona una de las 35 especialidades para ver sus módulos y hacer ensayos.</p>
               </>
             )}
           </div>
           <div className="btn-row">
             {perfil.especialidades_tp && (
               <Link to={`/especialidad/${perfil.especialidades_tp.id}`} className="btn btn-primary">
-                Ver mis materias
+                Ver mis módulos
               </Link>
             )}
             <Link to="/especialidades" className="btn btn-secondary">

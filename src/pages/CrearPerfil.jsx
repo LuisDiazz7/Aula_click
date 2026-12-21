@@ -5,6 +5,19 @@ import { getCursos, crearPerfilEstudiante, getUsuarioPorCorreo, getPerfilEstudia
 import Loading from '../components/Loading'
 import EspecialidadSelector from '../components/EspecialidadSelector'
 
+const AREAS = [
+  {
+    valor: 'Científico Humanista',
+    titulo: 'Científico-Humanista',
+    texto: 'Asignaturas de formación general, temario y ensayos PAES.',
+  },
+  {
+    valor: 'Técnico Profesional',
+    titulo: 'Técnico-Profesional',
+    texto: 'Lo mismo, más tu especialidad técnica y sus módulos oficiales.',
+  },
+]
+
 export default function CrearPerfil() {
   const navigate = useNavigate()
   const { user, usuarioDb, perfil, cargarPerfil } = useAuth()
@@ -13,7 +26,7 @@ export default function CrearPerfil() {
   const [nombre, setNombre] = useState(user?.user_metadata?.nombre || '')
   const [idCurso, setIdCurso] = useState('')
   const [area, setArea] = useState('Científico Humanista')
-  const [tp, setTp] = useState({ idEspecialidad: '', idMencion: '' })
+  const [tp, setTp] = useState({ idEspecialidad: '', idMencion: '', modulos: [] })
   const [usuarioId, setUsuarioId] = useState(null)
   const [error, setError] = useState('')
   const [cargando, setCargando] = useState(false)
@@ -24,6 +37,8 @@ export default function CrearPerfil() {
     ;(async () => {
       const { data: cursosData } = await getCursos()
       setCursos(cursosData || [])
+      // Con un solo curso disponible no hace falta preguntarlo.
+      if (cursosData?.length === 1) setIdCurso(String(cursosData[0].id))
 
       let id = usuarioDb?.id
       if (!id) {
@@ -56,13 +71,17 @@ export default function CrearPerfil() {
     )
   }
 
+  const esTP = area === 'Técnico Profesional'
+  const cursoUnico = cursos.length === 1 ? cursos[0] : null
+
   async function handleSubmit(e) {
     e.preventDefault()
     setError('')
 
     if (!nombre.trim()) return setError('Ingresa tu nombre.')
     if (!idCurso) return setError('Selecciona tu curso.')
-    if (area === 'Técnico Profesional' && !tp.idEspecialidad) return setError('Selecciona tu especialidad técnico-profesional.')
+    if (esTP && !tp.idEspecialidad) return setError('Selecciona tu especialidad técnico-profesional.')
+    if (esTP && tp.modulos.length === 0) return setError('Elige al menos un módulo para estudiar.')
 
     setCargando(true)
     const result = await crearPerfilEstudiante({
@@ -72,6 +91,7 @@ export default function CrearPerfil() {
       area,
       idEspecialidad: Number(tp.idEspecialidad) || null,
       idMencion: Number(tp.idMencion) || null,
+      modulos: tp.modulos,
     })
 
     if (result.error) {
@@ -85,60 +105,88 @@ export default function CrearPerfil() {
   }
 
   return (
-    <div className="page">
-      <div className="page-header">
-        <h1>Crear tu perfil</h1>
-        <p>Cuéntanos un poco sobre ti para personalizar tu experiencia.</p>
-      </div>
+    <div className="page perfil-setup">
+      <header className="perfil-setup-head">
+        <span className="page-eyebrow">Último paso</span>
+        <h1>Crea tu perfil</h1>
+        <p>Con estos datos armamos tu plan de estudio. Puedes cambiarlos cuando quieras desde "Mi perfil".</p>
+      </header>
 
-      <form onSubmit={handleSubmit} className="auth-card profile-form">
-        <div className="field">
-          <label htmlFor="nombre">Nombre completo</label>
-          <input
-            id="nombre"
-            type="text"
-            value={nombre}
-            onChange={(e) => setNombre(e.target.value)}
-            placeholder="Ej: María González Pérez"
-            required
-          />
-        </div>
+      <form onSubmit={handleSubmit} className="perfil-setup-form" noValidate>
+        <section className="perfil-paso" aria-labelledby="paso-datos">
+          <span className="perfil-paso-num" aria-hidden="true">1</span>
+          <div className="perfil-paso-cuerpo">
+            <h2 id="paso-datos">Tus datos</h2>
+            <div className="field">
+              <label htmlFor="nombre">Nombre completo</label>
+              <input
+                id="nombre"
+                type="text"
+                value={nombre}
+                onChange={(e) => setNombre(e.target.value)}
+                placeholder="Ej: María González Pérez"
+                autoComplete="name"
+                required
+              />
+            </div>
 
-        <div className="field">
-          <label htmlFor="curso">Curso</label>
-          <select
-            id="curso"
-            value={idCurso}
-            onChange={(e) => setIdCurso(e.target.value)}
-            required
-          >
-            <option value="">Selecciona tu curso</option>
-            {cursos.map((c) => (
-              <option key={c.id} value={c.id}>{c.nombre}</option>
-            ))}
-          </select>
-        </div>
+            {cursoUnico ? (
+              <p className="perfil-curso">
+                Curso <strong>{cursoUnico.nombre}</strong>
+              </p>
+            ) : (
+              <div className="field">
+                <label htmlFor="curso">Curso</label>
+                <select id="curso" value={idCurso} onChange={(e) => setIdCurso(e.target.value)} required>
+                  <option value="">Selecciona tu curso</option>
+                  {cursos.map((c) => (
+                    <option key={c.id} value={c.id}>{c.nombre}</option>
+                  ))}
+                </select>
+              </div>
+            )}
+          </div>
+        </section>
 
-        <div className="field">
-          <label htmlFor="area">Área / Mención</label>
-          <select
-            id="area"
-            value={area}
-            onChange={(e) => setArea(e.target.value)}
-            required
-          >
-            <option value="Científico Humanista">Científico Humanista</option>
-            <option value="Técnico Profesional">Técnico Profesional</option>
-          </select>
-          <small>Define el plan de estudios que seguirás en la plataforma.</small>
-        </div>
+        <section className="perfil-paso" aria-labelledby="paso-formacion">
+          <span className="perfil-paso-num" aria-hidden="true">2</span>
+          <div className="perfil-paso-cuerpo">
+            <h2 id="paso-formacion">Tu formación</h2>
+            <div className="perfil-areas" role="radiogroup" aria-labelledby="paso-formacion">
+              {AREAS.map((a) => (
+                <label key={a.valor} className={`perfil-area ${area === a.valor ? 'activo' : ''}`}>
+                  <input
+                    type="radio"
+                    name="area"
+                    value={a.valor}
+                    checked={area === a.valor}
+                    onChange={() => setArea(a.valor)}
+                  />
+                  <span className="perfil-area-titulo">{a.titulo}</span>
+                  <span className="perfil-area-texto">{a.texto}</span>
+                </label>
+              ))}
+            </div>
+          </div>
+        </section>
 
-        {area === 'Técnico Profesional' && <EspecialidadSelector valor={tp} onChange={setTp} />}
+        {esTP && (
+          <section className="perfil-paso" aria-labelledby="paso-especialidad">
+            <span className="perfil-paso-num" aria-hidden="true">3</span>
+            <div className="perfil-paso-cuerpo">
+              <h2 id="paso-especialidad">Tu especialidad</h2>
+              <p className="perfil-paso-ayuda">
+                Elige entre las 35 especialidades técnico-profesionales de Chile, agrupadas por sector.
+              </p>
+              <EspecialidadSelector valor={tp} onChange={setTp} conModulos />
+            </div>
+          </section>
+        )}
 
-        {error && <p className="form-error">{error}</p>}
+        {error && <p className="form-error" role="alert">{error}</p>}
 
-        <button type="submit" className="btn btn-primary btn-block" disabled={cargando}>
-          {cargando ? 'Guardando...' : 'Guardar perfil'}
+        <button type="submit" className="btn btn-primary btn-block perfil-setup-enviar" disabled={cargando}>
+          {cargando ? 'Guardando...' : 'Guardar y empezar'}
         </button>
       </form>
     </div>

@@ -37,6 +37,13 @@ export async function resetPasswordForEmail(correo) {
     redirectTo: `${window.location.origin}/restablecer-password`,
   })
 
+  // Supabase limita cuántos correos se envían por hora en todo el proyecto.
+  if (error?.code === 'over_email_send_rate_limit' || error?.status === 429) {
+    return {
+      error:
+        'Se enviaron demasiados correos en poco tiempo. Espera alrededor de una hora y vuelve a intentarlo. Si ya te llegó un enlace, usa el más reciente.',
+    }
+  }
   if (error) return { error: error.message }
   return { success: true }
 }

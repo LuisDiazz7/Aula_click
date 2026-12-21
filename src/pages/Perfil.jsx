@@ -14,7 +14,7 @@ export default function Perfil() {
   const [nombre, setNombre] = useState('')
   const [idCurso, setIdCurso] = useState('')
   const [area, setArea] = useState('Científico Humanista')
-  const [tp, setTp] = useState({ idEspecialidad: '', idMencion: '' })
+  const [tp, setTp] = useState({ idEspecialidad: '', idMencion: '', modulos: [] })
   const [error, setError] = useState('')
   const [guardando, setGuardando] = useState(false)
 
@@ -23,7 +23,11 @@ export default function Perfil() {
     setNombre(perfil.nombre)
     setIdCurso(String(perfil.id_curso))
     setArea(perfil.area || 'Científico Humanista')
-    setTp({ idEspecialidad: perfil.id_especialidad ? String(perfil.id_especialidad) : '', idMencion: perfil.id_mencion ? String(perfil.id_mencion) : '' })
+    setTp({
+      idEspecialidad: perfil.id_especialidad ? String(perfil.id_especialidad) : '',
+      idMencion: perfil.id_mencion ? String(perfil.id_mencion) : '',
+      modulos: perfil.modulos_tp || [],
+    })
     ;(async () => {
       const { data } = await getCursos()
       setCursos(data || [])
@@ -46,6 +50,7 @@ export default function Perfil() {
       area,
       idEspecialidad: Number(tp.idEspecialidad) || null,
       idMencion: Number(tp.idMencion) || null,
+      modulos: tp.modulos,
     })
 
     if (result.error) {
@@ -144,7 +149,7 @@ export default function Perfil() {
                   <option value="Técnico Profesional">Técnico Profesional</option>
                 </select>
               </div>
-              {area === 'Técnico Profesional' && <EspecialidadSelector valor={tp} onChange={setTp} />}
+              {area === 'Técnico Profesional' && <EspecialidadSelector valor={tp} onChange={setTp} conModulos />}
               {error && <p className="form-error">{error}</p>}
               <div className="btn-row">
                 <button type="submit" className="btn btn-primary" disabled={guardando}>

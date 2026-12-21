@@ -22,17 +22,19 @@ export async function getCursos() {
 }
 
 const CAMPOS_PERFIL_BASE = 'id, nombre, id_curso, area, cursos ( id, nombre )'
-const CAMPOS_PERFIL = `${CAMPOS_PERFIL_BASE}, id_especialidad, id_mencion,
+const CAMPOS_PERFIL_TP = `${CAMPOS_PERFIL_BASE}, id_especialidad, id_mencion,
   especialidades_tp ( id, nombre, sectores_tp ( id, nombre ) ),
   menciones_tp ( id, nombre )`
+const CAMPOS_PERFIL = `${CAMPOS_PERFIL_TP}, modulos_tp`
 
 export async function getPerfilEstudiante(idUsuario) {
   const consultar = (campos) =>
     supabase.from('perfil_estudiante').select(campos).eq('id_usuario', idUsuario).maybeSingle()
 
   let { data, error } = await consultar(CAMPOS_PERFIL)
-  // Si la base aún no tiene las columnas de especialidad (migración 0008 sin aplicar),
-  // se lee el perfil básico para no tratar al estudiante como si no tuviera perfil.
+  // Si la base aún no tiene los módulos elegidos (0012) o la especialidad (0008),
+  // se lee lo que exista para no tratar al estudiante como si no tuviera perfil.
+  if (faltaMigracionTP(error)) ({ data, error } = await consultar(CAMPOS_PERFIL_TP))
   if (faltaMigracionTP(error)) ({ data, error } = await consultar(CAMPOS_PERFIL_BASE))
 
   if (error) return { error: error.message }
@@ -40,7 +42,7 @@ export async function getPerfilEstudiante(idUsuario) {
 }
 
 // Solo se envían especialidad y mención cuando el área es Técnico Profesional.
-function camposPerfil({ nombre, idCurso, area, idEspecialidad, idMencion }) {
+function camposPerfil({ nombre, idCurso, area, idEspecialidad, idMencion, modulos }) {
   const esTP = area === 'Técnico Profesional'
   return {
     nombre,
@@ -48,6 +50,7 @@ function camposPerfil({ nombre, idCurso, area, idEspecialidad, idMencion }) {
     area,
     id_especialidad: esTP ? idEspecialidad || null : null,
     id_mencion: esTP ? idMencion || null : null,
+    modulos_tp: esTP ? modulos || [] : [],
   }
 }
 
@@ -62,6 +65,11 @@ function faltaMigracionTP(error) {
 async function escribirPerfil(ejecutar, datos) {
   const completos = camposPerfil(datos)
   let { data, error } = await ejecutar(completos, CAMPOS_PERFIL)
+  if (faltaMigracionTP(error)) {
+    // Sin la migración 0012: se guarda todo menos los módulos elegidos.
+    const { modulos_tp: _modulos, ...sinModulos } = completos
+    ;({ data, error } = await ejecutar(sinModulos, CAMPOS_PERFIL_TP))
+  }
   if (faltaMigracionTP(error)) {
     const { nombre, id_curso, area } = completos
     ;({ data, error } = await ejecutar({ nombre, id_curso, area }, CAMPOS_PERFIL_BASE))
