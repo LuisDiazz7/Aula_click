@@ -64,6 +64,7 @@ export default function TutorIA() {
   const [onda, setOnda] = useState(0)
   const finRef = useRef(null)
   const pausaRef = useRef(0)
+  const iniciadoRef = useRef(null)
 
   const nivel = perfil?.cursos?.nombre || ''
   const curso = nivel || 'Sin curso'
@@ -166,8 +167,13 @@ export default function TutorIA() {
   )
 
   useEffect(() => {
-    if (!perfil) return
-    inicializar()
+    // Una sola vez por perfil: en desarrollo React corre el efecto dos veces
+    // y crearía dos conversaciones vacías.
+    if (!perfil || iniciadoRef.current === perfil.id) return
+    iniciadoRef.current = perfil.id
+    // Cada vez que se entra al Tutor IA empieza una conversación nueva
+    // (si la última quedó vacía se reutiliza). Las anteriores siguen en el historial.
+    inicializar(true)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [perfil?.id])
 
