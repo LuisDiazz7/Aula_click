@@ -1,4 +1,24 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
+import { createRemoteJWKSet, jwtVerify } from "npm:jose@5";
+
+// El proyecto firma las sesiones con llaves nuevas (ES256). La verificación automática
+// de Supabase solo acepta la llave antigua (HS256) y rechaza a los alumnos con
+// "Invalid JWT", así que la función se publica sin ella y valida la sesión aquí.
+const SUPABASE_URL = (Deno.env.get("SUPABASE_URL") ?? "").replace(/\/$/, "");
+const JWKS = SUPABASE_URL
+  ? createRemoteJWKSet(new URL(SUPABASE_URL + "/auth/v1/.well-known/jwks.json"))
+  : null;
+
+async function sesionValida(req: Request): Promise<boolean> {
+  const token = (req.headers.get("Authorization") ?? "").replace(/^Bearer\s+/i, "");
+  if (!token || !JWKS) return false;
+  try {
+    const { payload } = await jwtVerify(token, JWKS, { issuer: SUPABASE_URL + "/auth/v1" });
+    return payload.role === "authenticated";
+  } catch {
+    return false;
+  }
+}
 
 const GEMINI_API_KEY = Deno.env.get("GEMINI_API_KEY") ?? "";
 const PRIMARY_MODEL = Deno.env.get("GEMINI_MODEL") ?? "gemini-3.5-flash-lite";
@@ -195,6 +215,10 @@ Deno.serve(async (req: Request) => {
 
   if (req.method !== "POST") {
     return fail("method_not_allowed", "Método no permitido.", 405);
+  }
+
+  if (!(await sesionValida(req))) {
+    return fail("unauthorized", "Tu sesión expiró. Vuelve a iniciar sesión para hablar con el tutor.", 401);
   }
 
   if (!GEMINI_API_KEY) {
