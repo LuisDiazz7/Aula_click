@@ -65,6 +65,7 @@ export default function TutorIA() {
   const finRef = useRef(null)
   const pausaRef = useRef(0)
   const iniciadoRef = useRef(null)
+  const montadoRef = useRef(false)
 
   const nivel = perfil?.cursos?.nombre || ''
   const curso = nivel || 'Sin curso'
@@ -121,6 +122,24 @@ export default function TutorIA() {
     })
   }
 
+  // Saludo en voz alta al entrar: "Hola, <nombre>. ¿Qué quieres aprender hoy?"
+  function saludar() {
+    if (!montadoRef.current) return
+    const saludo = `${nombre ? `Hola, ${nombre}.` : 'Hola.'} ¿Qué quieres aprender hoy?`
+    clearTimeout(pausaRef.current)
+    hablar(saludo, {
+      alEmpezar: () => setHablando(true),
+      alTerminar: () => setHablando(false),
+    })
+  }
+
+  useEffect(() => {
+    montadoRef.current = true
+    return () => {
+      montadoRef.current = false
+    }
+  }, [])
+
   function alEscribir(texto) {
     setEscribiendo(texto.trim().length > 0)
     if (texto) setOnda((n) => n + 1)
@@ -173,7 +192,7 @@ export default function TutorIA() {
     iniciadoRef.current = perfil.id
     // Cada vez que se entra al Tutor IA empieza una conversación nueva
     // (si la última quedó vacía se reutiliza). Las anteriores siguen en el historial.
-    inicializar(true)
+    inicializar(true).then(saludar)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [perfil?.id])
 
