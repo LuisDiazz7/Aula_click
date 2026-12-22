@@ -47,3 +47,15 @@ export function agruparModulos(modulos, menciones = [], idMencion = '') {
 }
 
 export const totalHoras = (modulos) => modulos.reduce((suma, m) => suma + (m.horas || 0), 0)
+
+// Material de estudio de los módulos (migración 0015): cada módulo con material es un tema de una
+// asignatura propia, que no se asigna a ningún curso. Sus ramas son 100 (módulo común) y
+// 100 + id de la especialidad. Debe coincidir con scripts/generar-material-tp.mjs.
+export const ID_ASIGNATURA_TP = 6
+const ID_RAMA_COMUN_TP = 100
+
+// Id de la especialidad a la que pertenece una rama de módulos (null en el módulo común).
+export function especialidadDeRama(idRama) {
+  const id = Number(idRama)
+  return id > ID_RAMA_COMUN_TP ? id - ID_RAMA_COMUN_TP : null
+}

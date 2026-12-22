@@ -1438,3 +1438,54 @@
 .ensayo-resumen .ensayo-escala {
   margin: 0 0 1rem;
 }
+
+/* ---------- Módulos técnicos como materias de estudio ---------- */
+.tp-modulos-estudio {
+  margin-bottom: 2rem;
+}
+
+.tp-modulos-estudio > .muted {
+  margin: -0.4rem 0 1rem;
+}
+
+.subject-card[data-icon='tp']::before {
+  background: #8b5cf6;
+}
+
+.modulo-card .subject-icon {
+  font-size: 1.4rem;
+}
+
+.modulo-card .subject-desc {
+  -webkit-line-clamp: 3;
+}
+
+.modulo-recursos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0.2rem 0 0.9rem;
+  padding: 0;
+  list-style: none;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.modulo-recursos li {
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  background: var(--surface-2, #f1f5f9);
+}
+
+.modulo-pronto {
+  margin: 0.2rem 0 0.9rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.tp-materia-material {
+  white-space: nowrap;
+  align-self: center;
+}

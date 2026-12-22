@@ -150,7 +150,13 @@ export default function EjercitacionPanel({ idTema, onVolver, tema }) {
       return
     }
 
-    const cinco = (data || []).slice(0, TOTAL_PREGUNTAS)
+    // Si el tema tiene más preguntas que las de una evaluación (los módulos técnicos tienen 6),
+    // cada intento toma otras al azar, manteniendo su orden original.
+    const todas = data || []
+    const elegidas = new Set(
+      todas.map((p) => [Math.random(), p.id]).sort((x, y) => x[0] - y[0]).slice(0, TOTAL_PREGUNTAS).map(([, id]) => id),
+    )
+    const cinco = todas.filter((p) => elegidas.has(p.id))
     if (cinco.length === 0) {
       setFallo('Este tema aún no tiene preguntas de ejercitación.')
       setCargando(false)

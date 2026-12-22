@@ -5,6 +5,8 @@ import { useProgreso } from '../hooks/useProgreso'
 import { getAsignaturasPorCurso } from '../services/contentService'
 import { getModulosEspecialidad } from '../services/tpService'
 import SubjectCard from '../components/SubjectCard'
+import ModuloCard from '../components/ModuloCard'
+import { cursoModulos, modulosAplicables } from '../utils/modulosTP'
 import Loading from '../components/Loading'
 
 export default function Asignaturas() {
@@ -14,16 +16,23 @@ export default function Asignaturas() {
   const [cargando, setCargando] = useState(true)
   const [misModulos, setMisModulos] = useState([])
 
-  // Nombres de los módulos técnico-profesionales que el estudiante eligió estudiar.
+  // Módulos técnico-profesionales del estudiante: los que eligió estudiar o, si no eligió,
+  // los de su especialidad que corresponden a su curso y su mención.
   useEffect(() => {
-    const elegidos = perfil?.modulos_tp || []
-    if (perfil?.area !== 'Técnico Profesional' || !perfil.id_especialidad || !elegidos.length) {
+    if (perfil?.area !== 'Técnico Profesional' || !perfil.id_especialidad) {
       setMisModulos([])
       return
     }
+    const elegidos = perfil.modulos_tp || []
     let vigente = true
     getModulosEspecialidad(perfil.id_especialidad).then(({ data }) => {
-      if (vigente) setMisModulos((data || []).filter((m) => elegidos.includes(m.id)))
+      if (!vigente) return
+      const todos = data || []
+      setMisModulos(
+        elegidos.length
+          ? todos.filter((m) => elegidos.includes(m.id))
+          : modulosAplicables(todos, perfil.id_mencion, cursoModulos(perfil.cursos?.nombre)),
+      )
     })
     return () => { vigente = false }
   }, [perfil])
@@ -61,16 +70,6 @@ export default function Asignaturas() {
                   Sector {perfil.especialidades_tp.sectores_tp?.nombre}
                   {perfil.menciones_tp ? ` · Mención ${perfil.menciones_tp.nombre}` : ''}
                 </p>
-                {misModulos.length > 0 && (
-                  <>
-                    <p className="tp-mis-modulos-titulo">Estudias {misModulos.length} módulos:</p>
-                    <ul className="tp-chips tp-mis-modulos">
-                      {misModulos.map((m) => (
-                        <li key={m.id} className="chip-chip">{m.nombre}</li>
-                      ))}
-                    </ul>
-                  </>
-                )}
               </>
             ) : (
               <>
@@ -88,6 +87,23 @@ export default function Asignaturas() {
             <Link to="/especialidades" className="btn btn-secondary">
               {perfil.especialidades_tp ? 'Ver todas las especialidades' : 'Explorar especialidades'}
             </Link>
+          </div>
+        </section>
+      )}
+
+      {misModulos.length > 0 && (
+        <section className="tp-modulos-estudio" aria-labelledby="mis-modulos-titulo">
+          <h2 id="mis-modulos-titulo" className="asignaturas-subtitulo">Mis módulos técnicos</h2>
+          <p className="muted">Estudia cada módulo con videos, guías en PDF y ejercicios, igual que en las asignaturas.</p>
+          <div className="grid">
+            {misModulos.map((m) => (
+              <ModuloCard
+                key={m.id}
+                modulo={m}
+                mencion={m.id_mencion ? perfil.menciones_tp?.nombre : null}
+                idEspecialidad={perfil.id_especialidad}
+              />
+            ))}
           </div>
         </section>
       )}

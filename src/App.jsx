@@ -25,6 +25,7 @@ import Ensayos from './pages/Ensayos'
 import RendirEnsayo from './pages/RendirEnsayo'
 import RevisionEnsayo from './pages/RevisionEnsayo'
 import Ranking from './pages/Ranking'
+import ActualizarVersion from './components/ActualizarVersion'
 
 function FallbackRoute() {
   const { user, perfil } = useAuth()
@@ -93,6 +94,7 @@ export default function App() {
     <BrowserRouter>
       <AuthProvider>
         <IrARestablecer />
+        <ActualizarVersion />
         <Routes>
           <Route path="/" element={<Landing />} />
           <Route path="*" element={<Shell />} />

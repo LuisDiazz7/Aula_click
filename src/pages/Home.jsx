@@ -20,6 +20,7 @@ import {
   IconSpark,
 } from '../utils/icons'
 import { CONTINUA_MOCK } from '../data/progresoMock'
+import { ID_ASIGNATURA_TP } from '../utils/modulosTP'
 
 function HeroArt({ progreso = 0, puntaje = null }) {
   return (
@@ -153,7 +154,9 @@ export default function Home() {
   const ultimoTema = ultimaActividad?.temas
   const continua = ultimoTema
     ? {
-        asignatura: asignaturas.find((a) => a.id === ultimoTema.ramas?.id_asignatura)?.nombre,
+        asignatura:
+          asignaturas.find((a) => a.id === ultimoTema.ramas?.id_asignatura)?.nombre ??
+          (ultimoTema.ramas?.id_asignatura === ID_ASIGNATURA_TP ? 'Técnico-Profesional' : undefined),
         rama: ultimoTema.ramas?.nombre,
         tema: ultimoTema.nombre,
         link: `/tema/${ultimoTema.id}`,

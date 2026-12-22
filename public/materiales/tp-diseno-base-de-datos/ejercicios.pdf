@@ -1,0 +1,161 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [8 0 R 10 0 R 12 0 R] /Count 3 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Symbol >>
+endobj
+6 0 obj
+<< /Title (Ejercicios: Dise\361o de base de datos relacionales) /Producer (Aula Click) >>
+endobj
+7 0 obj
+<< /Length 4488 >>
+stream
+0.310 0.270 0.900 rg 0 682 612 110 re f
+BT 0.880 0.900 1.000 rg 56.00 746.00 Td /F1 10 Tf (PROGRAMACI\323N \267 EJERCITACI\323N) Tj ET
+BT 1.000 1.000 1.000 rg 56.00 720.00 Td /F2 20 Tf (Ejercicios: Dise\361o de base de datos relacionales) Tj ET
+BT 0.390 0.450 0.550 rg 56.00 635.50 Td /F2 10 Tf (Programaci\363n \267 4\260 medio) Tj ET
+0.950 0.950 1.000 rg 56 557.825 500 73.67500000000001 re f
+0.310 0.270 0.900 rg 56 557.825 3 73.67500000000001 re f
+BT 0.310 0.270 0.900 rg 70.00 604.27 Td /F2 10.5 Tf (Instrucciones) Tj ET
+BT 0.060 0.090 0.160 rg 70.00 585.05 Td /F1 10.5 Tf (Este documento contiene 6 preguntas de selecci\363n m\372ltiple con 4 alternativas. Solo una es correcta.) Tj ET
+BT 0.060 0.090 0.160 rg 70.00 569.82 Td /F1 10.5 Tf (Resp\363ndelas sin mirar la pauta y luego revisa tus resultados en la \372ltima p\341gina.) Tj ET
+BT 0.310 0.270 0.900 rg 56.00 515.53 Td /F2 14 Tf (Preguntas) Tj ET
+BT 0.310 0.270 0.900 rg 56.00 493.58 Td /F2 11 Tf (1.) Tj ET
+BT 0.060 0.090 0.160 rg 78.00 493.58 Td /F1 11 Tf (\277Qu\351 es una clave primaria?) Tj ET
+BT 0.060 0.090 0.160 rg 82.00 474.63 Td /F2 11 Tf (A\)) Tj ET
+BT 0.060 0.090 0.160 rg 104.00 474.63 Td /F1 11 Tf (El primer campo de cualquier tabla) Tj ET
+BT 0.060 0.090 0.160 rg 82.00 458.68 Td /F2 11 Tf (B\)) Tj ET
+BT 0.060 0.090 0.160 rg 104.00 458.68 Td /F1 11 Tf (Una contrase\361a para entrar a la base de datos) Tj ET
+BT 0.060 0.090 0.160 rg 82.00 442.73 Td /F2 11 Tf (C\)) Tj ET
+BT 0.060 0.090 0.160 rg 104.00 442.73 Td /F1 11 Tf (Un campo que identifica de forma \372nica cada registro de una tabla) Tj ET
+BT 0.060 0.090 0.160 rg 82.00 426.78 Td /F2 11 Tf (D\)) Tj ET
+BT 0.060 0.090 0.160 rg 104.00 426.78 Td /F1 11 Tf (Un campo que puede repetirse sin problema) Tj ET
+BT 0.310 0.270 0.900 rg 56.00 396.83 Td /F2 11 Tf (2.) Tj ET
+BT 0.060 0.090 0.160 rg 78.00 396.83 Td /F1 11 Tf (\277Para qu\351 sirve una clave for\341nea?) Tj ET
+BT 0.060 0.090 0.160 rg 82.00 377.88 Td /F2 11 Tf (A\)) Tj ET
+BT 0.060 0.090 0.160 rg 104.00 377.88 Td /F1 11 Tf (Para cifrar la informaci\363n) Tj ET
+BT 0.060 0.090 0.160 rg 82.00 361.93 Td /F2 11 Tf (B\)) Tj ET
+BT 0.060 0.090 0.160 rg 104.00 361.93 Td /F1 11 Tf (Para relacionar una tabla con la clave primaria de otra) Tj ET
+BT 0.060 0.090 0.160 rg 82.00 345.98 Td /F2 11 Tf (C\)) Tj ET
+BT 0.060 0.090 0.160 rg 104.00 345.98 Td /F1 11 Tf (Para borrar registros duplicados) Tj ET
+BT 0.060 0.090 0.160 rg 82.00 330.03 Td /F2 11 Tf (D\)) Tj ET
+BT 0.060 0.090 0.160 rg 104.00 330.03 Td /F1 11 Tf (Para ordenar alfab\351ticamente) Tj ET
+BT 0.310 0.270 0.900 rg 56.00 300.08 Td /F2 11 Tf (3.) Tj ET
+BT 0.060 0.090 0.160 rg 78.00 300.08 Td /F1 11 Tf (Un cliente puede hacer muchos pedidos, y cada pedido es de un solo cliente. \277Qu\351 cardinalidad) Tj ET
+BT 0.060 0.090 0.160 rg 78.00 284.13 Td /F1 11 Tf (es?) Tj ET
+BT 0.060 0.090 0.160 rg 82.00 265.18 Td /F2 11 Tf (A\)) Tj ET
+BT 0.060 0.090 0.160 rg 104.00 265.18 Td /F1 11 Tf (Ninguna) Tj ET
+BT 0.060 0.090 0.160 rg 82.00 249.23 Td /F2 11 Tf (B\)) Tj ET
+BT 0.060 0.090 0.160 rg 104.00 249.23 Td /F1 11 Tf (Muchos a muchos \(N:M\)) Tj ET
+BT 0.060 0.090 0.160 rg 82.00 233.28 Td /F2 11 Tf (C\)) Tj ET
+BT 0.060 0.090 0.160 rg 104.00 233.28 Td /F1 11 Tf (Uno a muchos \(1:N\)) Tj ET
+BT 0.060 0.090 0.160 rg 82.00 217.33 Td /F2 11 Tf (D\)) Tj ET
+BT 0.060 0.090 0.160 rg 104.00 217.33 Td /F1 11 Tf (Uno a uno \(1:1\)) Tj ET
+BT 0.310 0.270 0.900 rg 56.00 187.38 Td /F2 11 Tf (4.) Tj ET
+BT 0.060 0.090 0.160 rg 78.00 187.38 Td /F1 11 Tf (\277C\363mo se representa en tablas una relaci\363n muchos a muchos, como estudiantes y cursos?) Tj ET
+BT 0.060 0.090 0.160 rg 82.00 168.43 Td /F2 11 Tf (A\)) Tj ET
+BT 0.060 0.090 0.160 rg 104.00 168.43 Td /F1 11 Tf (No se puede representar) Tj ET
+BT 0.060 0.090 0.160 rg 82.00 152.48 Td /F2 11 Tf (B\)) Tj ET
+BT 0.060 0.090 0.160 rg 104.00 152.48 Td /F1 11 Tf (Con una sola tabla con todos los datos repetidos) Tj ET
+BT 0.060 0.090 0.160 rg 82.00 136.53 Td /F2 11 Tf (C\)) Tj ET
+BT 0.060 0.090 0.160 rg 104.00 136.53 Td /F1 11 Tf (Con una tabla intermedia que guarda las dos claves for\341neas) Tj ET
+BT 0.060 0.090 0.160 rg 82.00 120.58 Td /F2 11 Tf (D\)) Tj ET
+BT 0.060 0.090 0.160 rg 104.00 120.58 Td /F1 11 Tf (Con dos claves primarias en la misma columna) Tj ET
+0.880 0.900 0.940 RG 0.8 w 56 44 m 556 44 l S
+BT 0.390 0.450 0.550 rg 56.00 30.00 Td /F1 8.5 Tf (Aula Click \267 Formaci\363n t\351cnico-profesional) Tj ET
+BT 0.390 0.450 0.550 rg 503.55 30.00 Td /F1 8.5 Tf (P\341gina 1 de 3) Tj ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 7 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> >>
+endobj
+9 0 obj
+<< /Length 1951 >>
+stream
+BT 0.390 0.450 0.550 rg 56.00 756.00 Td /F1 9 Tf (Ejercicios: Dise\361o de base de datos relacionales) Tj ET
+0.880 0.900 0.940 RG 0.8 w 56 748 m 556 748 l S
+BT 0.310 0.270 0.900 rg 56.00 706.05 Td /F2 11 Tf (5.) Tj ET
+BT 0.060 0.090 0.160 rg 78.00 706.05 Td /F1 11 Tf (\277Cu\341l es el objetivo principal de la normalizaci\363n?) Tj ET
+BT 0.060 0.090 0.160 rg 82.00 687.10 Td /F2 11 Tf (A\)) Tj ET
+BT 0.060 0.090 0.160 rg 104.00 687.10 Td /F1 11 Tf (Eliminar las claves primarias) Tj ET
+BT 0.060 0.090 0.160 rg 82.00 671.15 Td /F2 11 Tf (B\)) Tj ET
+BT 0.060 0.090 0.160 rg 104.00 671.15 Td /F1 11 Tf (Hacer la base de datos m\341s grande) Tj ET
+BT 0.060 0.090 0.160 rg 82.00 655.20 Td /F2 11 Tf (C\)) Tj ET
+BT 0.060 0.090 0.160 rg 104.00 655.20 Td /F1 11 Tf (Evitar la redundancia y las inconsistencias de los datos) Tj ET
+BT 0.060 0.090 0.160 rg 82.00 639.25 Td /F2 11 Tf (D\)) Tj ET
+BT 0.060 0.090 0.160 rg 104.00 639.25 Td /F1 11 Tf (Repetir datos para encontrarlos m\341s r\341pido) Tj ET
+BT 0.310 0.270 0.900 rg 56.00 609.30 Td /F2 11 Tf (6.) Tj ET
+BT 0.060 0.090 0.160 rg 78.00 609.30 Td /F1 11 Tf (En el modelo entidad-relaci\363n, "precio" de un producto es:) Tj ET
+BT 0.060 0.090 0.160 rg 82.00 590.35 Td /F2 11 Tf (A\)) Tj ET
+BT 0.060 0.090 0.160 rg 104.00 590.35 Td /F1 11 Tf (un atributo) Tj ET
+BT 0.060 0.090 0.160 rg 82.00 574.40 Td /F2 11 Tf (B\)) Tj ET
+BT 0.060 0.090 0.160 rg 104.00 574.40 Td /F1 11 Tf (una tabla intermedia) Tj ET
+BT 0.060 0.090 0.160 rg 82.00 558.45 Td /F2 11 Tf (C\)) Tj ET
+BT 0.060 0.090 0.160 rg 104.00 558.45 Td /F1 11 Tf (una entidad) Tj ET
+BT 0.060 0.090 0.160 rg 82.00 542.50 Td /F2 11 Tf (D\)) Tj ET
+BT 0.060 0.090 0.160 rg 104.00 542.50 Td /F1 11 Tf (una relaci\363n) Tj ET
+0.880 0.900 0.940 RG 0.8 w 56 44 m 556 44 l S
+BT 0.390 0.450 0.550 rg 56.00 30.00 Td /F1 8.5 Tf (Aula Click \267 Formaci\363n t\351cnico-profesional) Tj ET
+BT 0.390 0.450 0.550 rg 503.55 30.00 Td /F1 8.5 Tf (P\341gina 2 de 3) Tj ET
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 9 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> >>
+endobj
+11 0 obj
+<< /Length 1616 >>
+stream
+BT 0.390 0.450 0.550 rg 56.00 756.00 Td /F1 9 Tf (Ejercicios: Dise\361o de base de datos relacionales) Tj ET
+0.880 0.900 0.940 RG 0.8 w 56 748 m 556 748 l S
+BT 0.310 0.270 0.900 rg 56.00 691.70 Td /F2 14 Tf (Pauta de respuestas) Tj ET
+BT 0.060 0.090 0.160 rg 56.00 669.75 Td /F2 11 Tf (1. Alternativa C) Tj ET
+BT 0.200 0.250 0.330 rg 72.00 654.52 Td /F1 10.5 Tf (No puede repetirse ni quedar vac\355a.) Tj ET
+BT 0.060 0.090 0.160 rg 56.00 632.57 Td /F2 11 Tf (2. Alternativa B) Tj ET
+BT 0.200 0.250 0.330 rg 72.00 617.35 Td /F1 10.5 Tf (Por ejemplo, id_cliente en la tabla de pedidos apunta a la tabla de clientes.) Tj ET
+BT 0.060 0.090 0.160 rg 56.00 595.40 Td /F2 11 Tf (3. Alternativa C) Tj ET
+BT 0.200 0.250 0.330 rg 72.00 580.17 Td /F1 10.5 Tf (Un cliente se relaciona con N pedidos.) Tj ET
+BT 0.060 0.090 0.160 rg 56.00 558.22 Td /F2 11 Tf (4. Alternativa C) Tj ET
+BT 0.200 0.250 0.330 rg 72.00 543.00 Td /F1 10.5 Tf (La tabla intermedia, por ejemplo "inscripciones", une ambas entidades.) Tj ET
+BT 0.060 0.090 0.160 rg 56.00 521.05 Td /F2 11 Tf (5. Alternativa C) Tj ET
+BT 0.200 0.250 0.330 rg 72.00 505.82 Td /F1 10.5 Tf (Datos repetidos generan errores al actualizarlos en un lugar y no en otro.) Tj ET
+BT 0.060 0.090 0.160 rg 56.00 483.87 Td /F2 11 Tf (6. Alternativa A) Tj ET
+BT 0.200 0.250 0.330 rg 72.00 468.65 Td /F1 10.5 Tf (Los atributos describen a la entidad.) Tj ET
+0.880 0.900 0.940 RG 0.8 w 56 44 m 556 44 l S
+BT 0.390 0.450 0.550 rg 56.00 30.00 Td /F1 8.5 Tf (Aula Click \267 Formaci\363n t\351cnico-profesional) Tj ET
+BT 0.390 0.450 0.550 rg 503.55 30.00 Td /F1 8.5 Tf (P\341gina 3 de 3) Tj ET
+endstream
+endobj
+12 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 11 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> >>
+endobj
+xref
+0 13
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000135 00000 n 
+0000000232 00000 n 
+0000000334 00000 n 
+0000000401 00000 n 
+0000000506 00000 n 
+0000005046 00000 n 
+0000005192 00000 n 
+0000007195 00000 n 
+0000007342 00000 n 
+0000009011 00000 n 
+trailer
+<< /Size 13 /Root 1 0 R /Info 6 0 R >>
+startxref
+9159
+%%EOF

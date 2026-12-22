@@ -9,7 +9,7 @@ import Loading from '../components/Loading'
 import ContenidosSelector from '../components/ContenidosSelector'
 import { puntajePaes } from '../utils/puntaje'
 
-const CANTIDADES = [10, 20, 30, 45]
+const CANTIDADES = [5, 10, 20, 40, 65]
 const MINUTOS = [15, 30, 60, 90]
 const OPCIONES_PAES = Object.entries(PRUEBAS_PAES).map(([clave, p]) => ({ valor: `paes:${clave}`, nombre: p.nombre }))
 const ASIGNATURAS_CON_PAES = new Set(Object.values(PRUEBAS_PAES).map((p) => p.idAsignatura))
@@ -99,7 +99,8 @@ export default function Ensayos() {
       ? elegidos.reduce((s, it) => s + it.preguntas, 0)
       : temasElegidos.reduce((s, t) => s + (contenido.conteo[t] || 0), 0))
   const maximo = disponibles ?? 0
-  const cantidades = prueba ? [10, 20, 30, prueba.preguntas] : CANTIDADES
+  // En PAES la última opción es la prueba completa (65 en M1, Lenguaje e Historia; 55 en M2; 80 en Ciencias).
+  const cantidades = prueba ? [...CANTIDADES.slice(0, -1), prueba.preguntas] : CANTIDADES
   const elegida = cantidades.includes(cantidad) ? cantidad : cantidades[cantidades.length - 1]
   const cantidadFinal = Math.min(elegida, maximo)
   const promedio = pasados.length

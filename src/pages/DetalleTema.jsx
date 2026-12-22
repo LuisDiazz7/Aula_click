@@ -1,11 +1,13 @@
 import { useEffect, useState } from 'react'
-import { Link, useParams } from 'react-router-dom'
+import { useParams } from 'react-router-dom'
 import { getTema } from '../services/contentService'
 import { getHistorialRespuestas } from '../services/quizService'
 import { useAuth } from '../hooks/useAuth'
 import Loading from '../components/Loading'
 import EjercitacionPanel from '../components/EjercitacionPanel'
 import { IconDoc, IconPlay, IconQuiz, IconCheck } from '../utils/icons'
+import MigasTema from '../components/MigasTema'
+import { ID_ASIGNATURA_TP } from '../utils/modulosTP'
 
 function VideoCard({ video }) {
   const idYoutube = video.id_youtube
@@ -143,20 +145,17 @@ export default function DetalleTema() {
 
   return (
     <div className="page">
-      <nav className="breadcrumbs">
-        <Link to="/asignaturas">Asignaturas</Link>
-        <span>›</span>
-        <Link to={`/asignatura/${rama?.id_asignatura}`}>Asignatura</Link>
-        <span>›</span>
-        <Link to={`/rama/${rama?.id}`}>Rama</Link>
-        <span>›</span>
+      <MigasTema rama={rama}>
         <span>{tema?.nombre}</span>
-      </nav>
+      </MigasTema>
 
       <div className="page-header tema-header">
         <span className="page-eyebrow">{rama?.nombre}</span>
         <h1>{tema?.nombre}</h1>
-        <p>Videos, material de estudio y ejercitación para dominar este tema.</p>
+        <p>
+          Videos, material de estudio y ejercitación para dominar este{' '}
+          {rama?.id_asignatura === ID_ASIGNATURA_TP ? 'módulo' : 'tema'}.
+        </p>
       </div>
 
       {mejorResultado && (

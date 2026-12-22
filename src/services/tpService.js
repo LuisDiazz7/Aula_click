@@ -17,13 +17,20 @@ export async function getSectoresTP() {
   return { data }
 }
 
-const CAMPOS_MODULO = 'id, nombre, descripcion, orden, horas, curso, comun, id_mencion'
-const CAMPOS_MATERIA_BASE = 'id, nombre, descripcion, orden'
+// De más completo a más básico: id_tema llega con la migración 0015 (material de estudio)
+// y horas, curso y mención con la 0012. Si falta una columna se prueba con la lista siguiente.
+const CAMPOS_MODULO = [
+  'id, nombre, descripcion, orden, horas, curso, comun, id_mencion, id_tema',
+  'id, nombre, descripcion, orden, horas, curso, comun, id_mencion',
+  'id, nombre, descripcion, orden',
+]
 
 export async function getEspecialidad(idEspecialidad) {
-  const res = await consultarEspecialidad(idEspecialidad, CAMPOS_MODULO)
-  // Sin la migración 0012 la tabla aún no tiene horas, curso ni mención de cada módulo.
-  if (res.codigo === '42703') return consultarEspecialidad(idEspecialidad, CAMPOS_MATERIA_BASE)
+  let res
+  for (const campos of CAMPOS_MODULO) {
+    res = await consultarEspecialidad(idEspecialidad, campos)
+    if (res.codigo !== '42703') break
+  }
   return res
 }
 
@@ -53,9 +60,12 @@ export async function getModulosEspecialidad(idEspecialidad) {
   const consultar = (campos) =>
     supabase.from('materias_tp').select(campos).eq('id_especialidad', idEspecialidad).order('orden')
 
-  let { data, error } = await consultar(CAMPOS_MODULO)
-  // Sin la migración 0012 se leen las materias de referencia, sin horas ni curso.
-  if (error?.code === '42703') ({ data, error } = await consultar(CAMPOS_MATERIA_BASE))
+  let res
+  for (const campos of CAMPOS_MODULO) {
+    res = await consultar(campos)
+    if (res.error?.code !== '42703') break
+  }
+  const { data, error } = res
   if (error) return { error: error.message }
   return { data }
 }

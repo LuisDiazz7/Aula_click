@@ -3,6 +3,7 @@ import { Link, useNavigate, useParams } from 'react-router-dom'
 import { getTema } from '../services/contentService'
 import EjercitacionPanel from '../components/EjercitacionPanel'
 import Loading from '../components/Loading'
+import MigasTema from '../components/MigasTema'
 
 export default function Ejercitacion() {
   const { id } = useParams()
@@ -23,15 +24,11 @@ export default function Ejercitacion() {
 
   return (
     <div className="page quiz-page">
-      <nav className="breadcrumbs">
-        <Link to="/asignaturas">Asignaturas</Link>
-        <span>›</span>
-        <Link to={`/rama/${tema?.ramas?.id}`}>Rama</Link>
-        <span>›</span>
-        <Link to={`/tema/${id}`}>Tema</Link>
+      <MigasTema rama={tema?.ramas}>
+        <Link to={`/tema/${id}`}>{tema?.nombre || 'Tema'}</Link>
         <span>›</span>
         <span>Ejercitación</span>
-      </nav>
+      </MigasTema>
 
       <div className="page-header">
         <span className="page-eyebrow">{tema?.ramas?.nombre}</span>

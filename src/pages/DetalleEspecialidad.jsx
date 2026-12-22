@@ -140,7 +140,7 @@ export default function DetalleEspecialidad() {
           <h2 id="materias-titulo">Módulos de la especialidad</h2>
           <p>
             Programa oficial del Mineduc para 3° y 4° medio.
-            {puedeElegir && ' Marca los módulos que quieres estudiar.'}
+            {puedeElegir && ' Agrega a «Mis módulos» los que quieres ver en tu página de asignaturas.'}
           </p>
         </div>
 
@@ -165,6 +165,11 @@ export default function DetalleEspecialidad() {
                         <p>{m.descripcion}</p>
                         {m.horas && <span className="tp-materia-horas">{m.horas} horas pedagógicas</span>}
                       </div>
+                      {m.id_tema && (
+                        <Link to={`/tema/${m.id_tema}`} className="btn btn-sm btn-primary tp-materia-material">
+                          📚 Ver material
+                        </Link>
+                      )}
                       {puedeElegir && (
                         <button
                           type="button"
@@ -173,7 +178,7 @@ export default function DetalleEspecialidad() {
                           disabled={moduloGuardando !== null}
                           onClick={() => alternarModulo(m.id)}
                         >
-                          {moduloGuardando === m.id ? 'Guardando...' : estudiando ? '✓ Estudiando' : 'Estudiar'}
+                          {moduloGuardando === m.id ? 'Guardando...' : estudiando ? '✓ En mis módulos' : '+ Mis módulos'}
                         </button>
                       )}
                     </li>

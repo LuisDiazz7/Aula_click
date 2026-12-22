@@ -21,7 +21,7 @@ export default function RendirEnsayo() {
     : null
   const tipo = prueba ? 'paes' : params.get('tipo') === 'especialidad' ? 'especialidad' : 'asignatura'
   const idReferencia = prueba ? params.get('id') : Number(params.get('id'))
-  const cantidad = Math.max(1, Math.min(prueba?.preguntas ?? 60, Number(params.get('n')) || 10))
+  const cantidad = Math.max(1, Math.min(prueba?.preguntas ?? 65, Number(params.get('n')) || 10))
   const listaIds = (nombre) => (params.get(nombre) || '').split(',').map(Number).filter((n) => n > 0)
   const temasParam = params.get('temas') || ''
   const lecturasParam = params.get('lecturas') || ''

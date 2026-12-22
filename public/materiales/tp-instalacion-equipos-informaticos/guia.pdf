@@ -1,0 +1,84 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [8 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Symbol >>
+endobj
+6 0 obj
+<< /Title (Gu\355a: Instalaci\363n y configuraci\363n de equipos inform\341ticos) /Producer (Aula Click) >>
+endobj
+7 0 obj
+<< /Length 3948 >>
+stream
+0.310 0.270 0.900 rg 0 682 612 110 re f
+BT 0.880 0.900 1.000 rg 56.00 746.00 Td /F1 10 Tf (PROGRAMACI\323N \267 GU\315A DE ESTUDIO) Tj ET
+BT 1.000 1.000 1.000 rg 56.00 720.00 Td /F2 20 Tf (Gu\355a: Instalaci\363n y configuraci\363n de equipos) Tj ET
+BT 1.000 1.000 1.000 rg 56.00 696.00 Td /F2 20 Tf (inform\341ticos) Tj ET
+BT 0.390 0.450 0.550 rg 56.00 635.50 Td /F2 10 Tf (Programaci\363n \267 3\260 medio) Tj ET
+BT 0.310 0.270 0.900 rg 56.00 601.20 Td /F2 14 Tf (\277De qu\351 trata?) Tj ET
+BT 0.060 0.090 0.160 rg 56.00 579.25 Td /F1 11 Tf (Un t\351cnico arma, instala y deja funcionando computadores y perif\351ricos. Debe reconocer cada) Tj ET
+BT 0.060 0.090 0.160 rg 56.00 563.30 Td /F1 11 Tf (componente, montarlo con seguridad, instalar el sistema y configurar la conexi\363n a la red.) Tj ET
+BT 0.310 0.270 0.900 rg 56.00 525.00 Td /F2 14 Tf (Conceptos clave) Tj ET
+BT 0.310 0.270 0.900 rg 58.00 503.05 Td /F1 11 Tf (\225) Tj ET
+BT 0.060 0.090 0.160 rg 72.00 503.05 Td /F1 11 Tf (Componentes principales: placa madre, procesador \(CPU\), memoria RAM, almacenamiento \(HDD) Tj ET
+BT 0.060 0.090 0.160 rg 72.00 487.10 Td /F1 11 Tf (o SSD\), fuente de poder y tarjeta de video.) Tj ET
+BT 0.310 0.270 0.900 rg 58.00 468.15 Td /F1 11 Tf (\225) Tj ET
+BT 0.060 0.090 0.160 rg 72.00 468.15 Td /F1 11 Tf (La RAM es memoria temporal y vol\341til: se borra al apagar. El disco guarda la informaci\363n de forma) Tj ET
+BT 0.060 0.090 0.160 rg 72.00 452.20 Td /F1 11 Tf (permanente.) Tj ET
+BT 0.310 0.270 0.900 rg 58.00 433.25 Td /F1 11 Tf (\225) Tj ET
+BT 0.060 0.090 0.160 rg 72.00 433.25 Td /F1 11 Tf (Antes de manipular piezas se desconecta la energ\355a y se usa pulsera antiest\341tica para evitar) Tj ET
+BT 0.060 0.090 0.160 rg 72.00 417.30 Td /F1 11 Tf (descargas electrost\341ticas \(ESD\).) Tj ET
+BT 0.310 0.270 0.900 rg 58.00 398.35 Td /F1 11 Tf (\225) Tj ET
+BT 0.060 0.090 0.160 rg 72.00 398.35 Td /F1 11 Tf (BIOS o UEFI es el firmware que inicia el equipo, revisa el hardware y permite elegir desde qu\351) Tj ET
+BT 0.060 0.090 0.160 rg 72.00 382.40 Td /F1 11 Tf (unidad arrancar.) Tj ET
+BT 0.310 0.270 0.900 rg 58.00 363.45 Td /F1 11 Tf (\225) Tj ET
+BT 0.060 0.090 0.160 rg 72.00 363.45 Td /F1 11 Tf (Instalar un sistema operativo incluye particionar el disco, instalar controladores \(drivers\) y aplicar) Tj ET
+BT 0.060 0.090 0.160 rg 72.00 347.50 Td /F1 11 Tf (actualizaciones.) Tj ET
+BT 0.310 0.270 0.900 rg 58.00 328.55 Td /F1 11 Tf (\225) Tj ET
+BT 0.060 0.090 0.160 rg 72.00 328.55 Td /F1 11 Tf (En red, cada equipo necesita una direcci\363n IP, una m\341scara de subred, una puerta de enlace y un) Tj ET
+BT 0.060 0.090 0.160 rg 72.00 312.60 Td /F1 11 Tf (servidor DNS; pueden asignarse a mano o por DHCP.) Tj ET
+BT 0.310 0.270 0.900 rg 58.00 293.65 Td /F1 11 Tf (\225) Tj ET
+BT 0.060 0.090 0.160 rg 72.00 293.65 Td /F1 11 Tf (Los cables de red m\341s usados son UTP categor\355a 5e o 6 con conector RJ45.) Tj ET
+BT 0.310 0.270 0.900 rg 56.00 255.35 Td /F2 14 Tf (Consejo) Tj ET
+0.950 0.950 1.000 rg 56 194.90000000000015 500 54.45 re f
+0.310 0.270 0.900 rg 56 194.90000000000015 3 54.45 re f
+BT 0.060 0.090 0.160 rg 70.00 222.13 Td /F1 10.5 Tf (Documenta cada instalaci\363n: qu\351 equipo, qu\351 cambiaste y qu\351 configuraste. Ahorra mucho tiempo) Tj ET
+BT 0.060 0.090 0.160 rg 70.00 206.90 Td /F1 10.5 Tf (cuando hay que volver a revisar.) Tj ET
+BT 0.310 0.270 0.900 rg 56.00 152.60 Td /F2 14 Tf (Para seguir practicando) Tj ET
+BT 0.060 0.090 0.160 rg 56.00 130.65 Td /F1 11 Tf (Descarga el PDF de ejercicios de este m\363dulo, revisa los videos en Aula Click y luego resuelve la) Tj ET
+BT 0.060 0.090 0.160 rg 56.00 114.70 Td /F1 11 Tf (ejercitaci\363n en l\355nea para medir tu avance.) Tj ET
+0.880 0.900 0.940 RG 0.8 w 56 44 m 556 44 l S
+BT 0.390 0.450 0.550 rg 56.00 30.00 Td /F1 8.5 Tf (Aula Click \267 Formaci\363n t\351cnico-profesional) Tj ET
+BT 0.390 0.450 0.550 rg 503.55 30.00 Td /F1 8.5 Tf (P\341gina 1 de 1) Tj ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 7 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> >>
+endobj
+xref
+0 9
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000121 00000 n 
+0000000218 00000 n 
+0000000320 00000 n 
+0000000387 00000 n 
+0000000510 00000 n 
+0000004510 00000 n 
+trailer
+<< /Size 9 /Root 1 0 R /Info 6 0 R >>
+startxref
+4656
+%%EOF

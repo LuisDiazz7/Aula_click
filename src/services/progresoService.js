@@ -1,4 +1,5 @@
 import { supabase } from './supabase'
+import { ID_ASIGNATURA_TP } from '../utils/modulosTP'
 
 // Evento en window para que /inicio y /asignaturas se refresquen
 // en cuanto se guarda un resultado, sin recargar la pagina.
@@ -59,6 +60,13 @@ export async function getProgresoPorAsignatura(idUsuario) {
     const idAsignatura = tema.ramas?.id_asignatura
     if (!idAsignatura) continue
     if ((tema.ejercicios?.length ?? 0) === 0) continue
+
+    // Los módulos técnico-profesionales suman ejercicios completados, pero no cuentan como una
+    // asignatura más en el progreso general (no todos los estudiantes los cursan).
+    if (idAsignatura === ID_ASIGNATURA_TP) {
+      if (temasEvaluados.has(tema.id)) temasCompletados.add(tema.id)
+      continue
+    }
 
     if (!porAsignatura[idAsignatura]) {
       porAsignatura[idAsignatura] = { total: 0, completados: 0, porcentaje: 0 }

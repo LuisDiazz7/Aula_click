@@ -15,7 +15,7 @@ const COLOR_SUAVE = [0.39, 0.45, 0.55]
 // Caracteres fuera de WinAnsi que se dibujan con la fuente Symbol.
 const SIMBOLOS = {
   'π': 0x70, '√': 0xd6, '≤': 0xa3, '≥': 0xb3, '≠': 0xb9, 'Δ': 0x44, '→': 0xae,
-  '−': 0x2d, '∞': 0xa5, 'α': 0x61, 'Σ': 0x53, '∪': 0xc8, '⊂': 0xcc, '∩': 0xc7, 'Ω': 0x57, 'λ': 0x6c, 'μ': 0x6d, 'ν': 0x6e, 'σ': 0x73, 'β': 0x62, 'θ': 0x71, '≈': 0xbb, '±': 0xb1,
+  '−': 0x2d, '∞': 0xa5, 'α': 0x61, 'Σ': 0x53, '∪': 0xc8, '⊂': 0xcc, '∩': 0xc7, 'Ω': 0x57, 'λ': 0x6c, 'μ': 0x6d, 'ν': 0x6e, 'σ': 0x73, 'β': 0x62, 'θ': 0x71, '≈': 0xbb, '±': 0xb1, 'φ': 0x66,
 }
 
 // Caracteres de WinAnsi entre 0x80 y 0x9F (el resto coincide con Latin-1).
@@ -100,9 +100,10 @@ export function ajustarLineas(texto, ancho, tamano, negrita = false) {
 const rgb = (c) => c.map((v) => v.toFixed(3)).join(' ')
 
 export class Documento {
-  constructor({ titulo, subtitulo }) {
+  constructor({ titulo, subtitulo, pie = 'Aula Click · Material de preparación PAES' }) {
     this.titulo = titulo
     this.subtitulo = subtitulo
+    this.pie = pie
     this.paginas = []
     this.nuevaPagina()
   }
@@ -233,7 +234,7 @@ export class Documento {
     this.paginas.forEach((ops, i) => {
       this.ops = ops
       this.linea(MARGEN_X, 44, ANCHO_PAGINA - MARGEN_X, 44, [0.88, 0.9, 0.94])
-      this.texto('Aula Click · Material de preparación PAES', MARGEN_X, 30, { tamano: 8.5, color: COLOR_SUAVE })
+      this.texto(this.pie, MARGEN_X, 30, { tamano: 8.5, color: COLOR_SUAVE })
       const pie = `Página ${i + 1} de ${total}`
       this.texto(pie, ANCHO_PAGINA - MARGEN_X - anchoTexto(pie, 8.5), 30, { tamano: 8.5, color: COLOR_SUAVE })
     })
