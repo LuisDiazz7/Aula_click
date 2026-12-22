@@ -3,7 +3,7 @@ import { IconSend } from '../../utils/icons'
 
 const ALTURA_MAXIMA = 150
 
-export default function ChatInput({ onSend, disabled = false }) {
+export default function ChatInput({ onSend, onEscribir, disabled = false }) {
   const [texto, setTexto] = useState('')
   const ref = useRef(null)
 
@@ -24,6 +24,7 @@ export default function ChatInput({ onSend, disabled = false }) {
     if (!limpio || disabled) return
     onSend(limpio)
     setTexto('')
+    onEscribir?.('')
     requestAnimationFrame(ajustarAltura)
   }
 
@@ -41,7 +42,10 @@ export default function ChatInput({ onSend, disabled = false }) {
         className="tutor-textarea"
         rows={1}
         value={texto}
-        onChange={(e) => setTexto(e.target.value)}
+        onChange={(e) => {
+          setTexto(e.target.value)
+          onEscribir?.(e.target.value)
+        }}
         onKeyDown={manejarTecla}
         placeholder="Pregúntale algo al Tutor IA..."
         aria-label="Pregúntale algo al Tutor IA..."

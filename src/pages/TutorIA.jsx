@@ -11,6 +11,7 @@ import {
 import TutorSidebar from '../components/tutor/TutorSidebar'
 import ChatMessage from '../components/tutor/ChatMessage'
 import ChatInput from '../components/tutor/ChatInput'
+import ParticleAgent from '../components/tutor/ParticleAgent'
 
 const SUGERENCIAS = [
   'Explícame un ejercicio',
@@ -32,11 +33,31 @@ export default function TutorIA() {
   const [conversacion, setConversacion] = useState(null)
   const [asignatura, setAsignatura] = useState('')
   const [sidebarOpen, setSidebarOpen] = useState(false)
+  const [escribiendo, setEscribiendo] = useState(false)
+  const [hablando, setHablando] = useState(false)
+  const [onda, setOnda] = useState(0)
   const finRef = useRef(null)
+  const hablandoRef = useRef(0)
 
   const nivel = perfil?.cursos?.nombre || ''
   const curso = nivel || 'Sin curso'
   const vacio = mensajes.length === 0 && !pensando && !cargando
+  const estadoAgente = errorChat
+    ? 'error'
+    : pensando
+      ? 'thinking'
+      : hablando
+        ? 'speaking'
+        : escribiendo
+          ? 'listening'
+          : 'idle'
+
+  useEffect(() => () => clearTimeout(hablandoRef.current), [])
+
+  function alEscribir(texto) {
+    setEscribiendo(texto.trim().length > 0)
+    if (texto) setOnda((n) => n + 1)
+  }
 
   const refrescarLista = useCallback(async () => {
     setCargandoLista(true)
@@ -160,6 +181,10 @@ export default function TutorIA() {
       { id: siguienteId++, rol: 'tutor', texto: respuesta.text, acciones: respuesta.actions },
     ])
     setPensando(false)
+    setOnda((n) => n + 1)
+    setHablando(true)
+    clearTimeout(hablandoRef.current)
+    hablandoRef.current = setTimeout(() => setHablando(false), 2800)
     refrescarLista()
   }
 
@@ -221,6 +246,12 @@ export default function TutorIA() {
             <span className="tutor-chat-chip">{curso}</span>
           </header>
 
+          <ParticleAgent
+            state={estadoAgente}
+            ripple={onda}
+            className={`tutor-agente${vacio || errorChat || cargando ? '' : ' compacto'}`}
+          />
+
           <div className="tutor-messages">
             {errorChat ? (
               <div className="tutor-welcome">
@@ -233,9 +264,6 @@ export default function TutorIA() {
               </p>
             ) : vacio ? (
               <div className="tutor-welcome">
-                <span className="tutor-welcome-icon" aria-hidden="true">
-                  <IconBot />
-                </span>
                 <h2>Hola, ¿qué quieres aprender hoy?</h2>
                 <p>
                   Puedo ayudarte a entender conceptos, resolver dudas y guiarte paso a paso en tus
@@ -280,7 +308,11 @@ export default function TutorIA() {
             <div ref={finRef} />
           </div>
 
-          <ChatInput onSend={enviar} disabled={pensando || cargando || !conversacion} />
+          <ChatInput
+            onSend={enviar}
+            onEscribir={alEscribir}
+            disabled={pensando || cargando || !conversacion}
+          />
         </section>
       </div>
     </div>
