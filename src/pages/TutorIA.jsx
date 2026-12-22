@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { useAuth } from '../hooks/useAuth'
-import { IconBot } from '../utils/icons'
 import { tutorResponse } from '../services/tutorService'
 import {
   asegurarConversacionActiva,
@@ -8,10 +8,12 @@ import {
   listarConversaciones,
   eliminarConversacion as eliminarConversacionDB,
 } from '../services/conversacionService'
-import TutorSidebar from '../components/tutor/TutorSidebar'
-import ChatMessage from '../components/tutor/ChatMessage'
-import ChatInput from '../components/tutor/ChatInput'
 import ParticleAgent from '../components/tutor/ParticleAgent'
+import TutorHistorial from '../components/tutor/TutorHistorial'
+import TutorComposer from '../components/tutor/TutorComposer'
+import { IconArrowLeft, IconClock, IconPlus } from '../utils/icons'
+import { callar, hablar, puedeHablar } from '../utils/voz'
+import '../styles/tutor-inmersivo.css'
 
 const SUGERENCIAS = [
   'Explícame un ejercicio',
@@ -19,6 +21,27 @@ const SUGERENCIAS = [
   'Ayúdame con Matemáticas',
   'Quiero estudiar para una prueba',
 ]
+
+const ASIGNATURAS = ['Matemáticas', 'Lenguaje', 'Inglés', 'Ciencias', 'Historia']
+
+const ESTADOS = {
+  idle: 'En línea',
+  listening: 'Te está leyendo…',
+  voice: 'Te está escuchando…',
+  thinking: 'Pensando…',
+  speaking: 'Respondiendo…',
+  error: 'Sin conexión',
+}
+
+const CLAVE_MODO = 'aula-click:tutor-modo'
+
+function modoGuardado() {
+  try {
+    return localStorage.getItem(CLAVE_MODO) === 'voz' ? 'voz' : 'texto'
+  } catch {
+    return 'texto'
+  }
+}
 
 let siguienteId = 1
 
@@ -32,27 +55,70 @@ export default function TutorIA() {
   const [errorChat, setErrorChat] = useState('')
   const [conversacion, setConversacion] = useState(null)
   const [asignatura, setAsignatura] = useState('')
-  const [sidebarOpen, setSidebarOpen] = useState(false)
+  const [historialAbierto, setHistorialAbierto] = useState(false)
+  const [modo, setModo] = useState(modoGuardado)
   const [escribiendo, setEscribiendo] = useState(false)
+  const [dictando, setDictando] = useState(false)
   const [hablando, setHablando] = useState(false)
+  const [leyendoId, setLeyendoId] = useState(null)
   const [onda, setOnda] = useState(0)
   const finRef = useRef(null)
-  const hablandoRef = useRef(0)
+  const pausaRef = useRef(0)
 
   const nivel = perfil?.cursos?.nombre || ''
   const curso = nivel || 'Sin curso'
+  const nombre = perfil?.nombre?.split(' ')[0] || ''
   const vacio = mensajes.length === 0 && !pensando && !cargando
   const estadoAgente = errorChat
     ? 'error'
-    : pensando
-      ? 'thinking'
-      : hablando
-        ? 'speaking'
-        : escribiendo
-          ? 'listening'
-          : 'idle'
+    : dictando
+      ? 'voice'
+      : pensando
+        ? 'thinking'
+        : hablando
+          ? 'speaking'
+          : escribiendo
+            ? 'listening'
+            : 'idle'
 
-  useEffect(() => () => clearTimeout(hablandoRef.current), [])
+  // Pantalla completa: la página de atrás no se desplaza, y al salir se calla.
+  useEffect(() => {
+    document.body.classList.add('ti-abierto')
+    return () => {
+      document.body.classList.remove('ti-abierto')
+      clearTimeout(pausaRef.current)
+      callar()
+    }
+  }, [])
+
+  function cambiarModo(nuevo) {
+    setModo(nuevo)
+    try {
+      localStorage.setItem(CLAVE_MODO, nuevo)
+    } catch {
+      // sin almacenamiento: el modo dura lo que la visita
+    }
+    if (nuevo === 'texto') callar()
+  }
+
+  /** Lee un mensaje en voz alta; la figura habla mientras dura. */
+  function leer(mensaje) {
+    if (leyendoId === mensaje.id) {
+      callar()
+      return
+    }
+    clearTimeout(pausaRef.current)
+    hablar(mensaje.texto, {
+      alEmpezar: () => {
+        setHablando(true)
+        setLeyendoId(mensaje.id)
+      },
+      alTerminar: () => {
+        setHablando(false)
+        setLeyendoId((actual) => (actual === mensaje.id ? null : actual))
+      },
+    })
+  }
 
   function alEscribir(texto) {
     setEscribiendo(texto.trim().length > 0)
@@ -107,16 +173,17 @@ export default function TutorIA() {
 
   async function abrirConversacion(conv) {
     if (pensando || conv.id === conversacion?.id) {
-      setSidebarOpen(false)
+      setHistorialAbierto(false)
       return
     }
 
+    callar()
     setCargando(true)
     setErrorChat('')
     setPensando(false)
     setConversacion(conv)
     setAsignatura(conv.asignatura || '')
-    setSidebarOpen(false)
+    setHistorialAbierto(false)
 
     const { data: guardados, error } = await cargarMensajes(conv.id)
     if (error) {
@@ -152,9 +219,10 @@ export default function TutorIA() {
     const limpio = texto.trim()
     if (!limpio || pensando || !conversacion) return
 
+    callar()
     const idConv = conversacion.id
 
-    // Título optimista en el sidebar (el servidor lo confirma).
+    // Título optimista en el historial (el servidor lo confirma).
     if (!conversacion.titulo) {
       setConversacion((actual) =>
         actual?.id === idConv ? { ...actual, titulo: limpio.slice(0, 40) } : actual,
@@ -176,23 +244,33 @@ export default function TutorIA() {
       nivel,
     })
 
-    setMensajes((actual) => [
-      ...actual,
-      { id: siguienteId++, rol: 'tutor', texto: respuesta.text, acciones: respuesta.actions },
-    ])
+    const mensaje = {
+      id: siguienteId++,
+      rol: 'tutor',
+      texto: respuesta.text,
+      acciones: respuesta.actions,
+    }
+    setMensajes((actual) => [...actual, mensaje])
     setPensando(false)
     setOnda((n) => n + 1)
-    setHablando(true)
-    clearTimeout(hablandoRef.current)
-    hablandoRef.current = setTimeout(() => setHablando(false), 2800)
+
+    if (modo === 'voz' && puedeHablar) {
+      leer(mensaje)
+    } else {
+      // En modo texto la figura "habla" un momento al llegar la respuesta.
+      setHablando(true)
+      clearTimeout(pausaRef.current)
+      pausaRef.current = setTimeout(() => setHablando(false), 2600)
+    }
     refrescarLista()
   }
 
   function nuevaConversacion() {
+    callar()
     setMensajes([])
     setPensando(false)
     setConversacion(null)
-    setSidebarOpen(false)
+    setHistorialAbierto(false)
     inicializar(true)
   }
 
@@ -203,118 +281,184 @@ export default function TutorIA() {
     el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'end' })
   }, [mensajes, pensando, cargando])
 
-  return (
-    <div className="tutor-wrap">
-      <div className="tutor-layout">
-        <TutorSidebar
-          open={sidebarOpen}
-          onClose={() => setSidebarOpen(false)}
-          onNueva={nuevaConversacion}
-          onSeleccionar={abrirConversacion}
-          onEliminar={eliminarConversacion}
-          conversaciones={conversaciones}
-          activaId={conversacion?.id || null}
-          cargando={cargandoLista}
-          curso={curso}
-          asignatura={asignatura}
-          onAsignatura={setAsignatura}
-        />
+  const ultimoTutor = [...mensajes].reverse().find((m) => m.rol !== 'user')
 
-        <section className="tutor-chat" aria-label="Chat con el Tutor IA">
-          <header className="tutor-chat-head">
+  return (
+    <div className={`ti ${vacio || errorChat || cargando ? 'ti-vacio' : 'ti-chat'}`}>
+      <ParticleAgent state={estadoAgente} ripple={onda} className="ti-agente" />
+
+      <header className="ti-top">
+        <Link to="/inicio" className="ti-boton-icono" aria-label="Volver al inicio">
+          <IconArrowLeft aria-hidden="true" />
+        </Link>
+
+        <div className="ti-titulo">
+          <h1>Tutor IA</h1>
+          <span className={`ti-estado ti-estado-${estadoAgente}`} role="status">
+            <i aria-hidden="true" />
+            {ESTADOS[estadoAgente]}
+          </span>
+        </div>
+
+        <div className="ti-top-acciones">
+          <div className="ti-modo" role="radiogroup" aria-label="Cómo te responde el tutor">
             <button
               type="button"
-              className="tutor-burger"
-              onClick={() => setSidebarOpen(true)}
-              aria-label="Abrir historial de conversaciones"
+              role="radio"
+              aria-checked={modo === 'texto'}
+              className={modo === 'texto' ? 'activo' : ''}
+              onClick={() => cambiarModo('texto')}
             >
-              <span></span>
-              <span></span>
-              <span></span>
+              Texto
             </button>
-
-            <div className="tutor-chat-title">
-              <span className="tutor-chat-avatar" aria-hidden="true">
-                <IconBot />
-              </span>
-              <div>
-                <h1>Tutor IA</h1>
-                <p>{asignatura ? `Ayudando con ${asignatura}` : 'Tu tutor personal de estudio'}</p>
-              </div>
-            </div>
-
-            <span className="tutor-chat-chip">{curso}</span>
-          </header>
-
-          <ParticleAgent
-            state={estadoAgente}
-            ripple={onda}
-            className={`tutor-agente${vacio || errorChat || cargando ? '' : ' compacto'}`}
-          />
-
-          <div className="tutor-messages">
-            {errorChat ? (
-              <div className="tutor-welcome">
-                <h2>No pude abrir tu conversación</h2>
-                <p>{errorChat}</p>
-              </div>
-            ) : cargando ? (
-              <p className="tutor-note" role="status">
-                Cargando tu conversación…
-              </p>
-            ) : vacio ? (
-              <div className="tutor-welcome">
-                <h2>Hola, ¿qué quieres aprender hoy?</h2>
-                <p>
-                  Puedo ayudarte a entender conceptos, resolver dudas y guiarte paso a paso en tus
-                  ejercicios.
-                </p>
-                <div className="tutor-suggestions">
-                  {SUGERENCIAS.map((s) => (
-                    <button
-                      key={s}
-                      type="button"
-                      className="tutor-suggestion"
-                      onClick={() => enviar(s)}
-                    >
-                      {s}
-                    </button>
-                  ))}
-                </div>
-                <p className="tutor-note">Conectado con Gemini 2.5 Flash-Lite</p>
-              </div>
-            ) : (
-              <>
-                {mensajes.map((m) => (
-                  <ChatMessage key={m.id} message={m} onAction={enviar} />
-                ))}
-                {pensando && (
-                  <div className="tutor-msg tutor">
-                    <span className="tutor-msg-avatar" aria-hidden="true">
-                      <IconBot />
-                    </span>
-                    <div className="tutor-msg-body">
-                      <span className="tutor-thinking" role="status" aria-label="Tutor IA está pensando">
-                        Tutor IA está pensando
-                        <span className="tutor-dot"></span>
-                        <span className="tutor-dot"></span>
-                        <span className="tutor-dot"></span>
-                      </span>
-                    </div>
-                  </div>
-                )}
-              </>
-            )}
-            <div ref={finRef} />
+            <button
+              type="button"
+              role="radio"
+              aria-checked={modo === 'voz'}
+              className={modo === 'voz' ? 'activo' : ''}
+              onClick={() => cambiarModo('voz')}
+              disabled={!puedeHablar}
+              title={puedeHablar ? 'El tutor lee sus respuestas en voz alta' : 'Tu navegador no permite voz'}
+            >
+              Voz
+            </button>
           </div>
+          <button
+            type="button"
+            className="ti-boton-icono"
+            onClick={() => setHistorialAbierto(true)}
+            aria-label="Ver conversaciones anteriores"
+            title="Conversaciones"
+          >
+            <IconClock aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            className="ti-boton-icono"
+            onClick={nuevaConversacion}
+            aria-label="Nueva conversación"
+            title="Nueva conversación"
+          >
+            <IconPlus aria-hidden="true" />
+          </button>
+        </div>
+      </header>
 
-          <ChatInput
-            onSend={enviar}
-            onEscribir={alEscribir}
-            disabled={pensando || cargando || !conversacion}
-          />
-        </section>
-      </div>
+      <main className="ti-conversacion" aria-label="Conversación con el Tutor IA">
+        <div className="ti-columna">
+          {errorChat ? (
+            <div className="ti-bienvenida">
+              <h2>No pude abrir tu conversación</h2>
+              <p>{errorChat}</p>
+            </div>
+          ) : cargando ? (
+            <p className="ti-nota" role="status">
+              Cargando tu conversación…
+            </p>
+          ) : vacio ? (
+            <div className="ti-bienvenida">
+              <h2>{nombre ? `Hola, ${nombre}.` : 'Hola.'} ¿Qué quieres aprender hoy?</h2>
+              <p>
+                Pregúntame lo que quieras. Te explico paso a paso
+                {modo === 'voz' ? ' y te respondo en voz alta.' : '.'}
+              </p>
+            </div>
+          ) : (
+            <>
+              {mensajes.map((m) => {
+                const esUsuario = m.rol === 'user'
+                return (
+                  <div key={m.id} className={`ti-globo ${esUsuario ? 'usuario' : 'tutor'}`}>
+                    <p>{m.texto}</p>
+                    {!esUsuario && (
+                      <div className="ti-globo-pie">
+                        {puedeHablar && (
+                          <button
+                            type="button"
+                            className={`ti-escuchar ${leyendoId === m.id ? 'activo' : ''}`}
+                            onClick={() => leer(m)}
+                          >
+                            {leyendoId === m.id ? 'Detener' : 'Escuchar'}
+                          </button>
+                        )}
+                        {m === ultimoTutor &&
+                          !pensando &&
+                          m.acciones?.map((accion) => (
+                            <button
+                              key={accion}
+                              type="button"
+                              className="ti-accion"
+                              onClick={() => enviar(accion)}
+                            >
+                              {accion}
+                            </button>
+                          ))}
+                      </div>
+                    )}
+                  </div>
+                )
+              })}
+              {pensando && (
+                <div className="ti-globo tutor ti-pensando" role="status" aria-label="El tutor está pensando">
+                  <span />
+                  <span />
+                  <span />
+                </div>
+              )}
+            </>
+          )}
+          <div ref={finRef} />
+        </div>
+      </main>
+
+      <footer className="ti-pie">
+        {vacio && !errorChat && (
+          <div className="ti-sugerencias">
+            {SUGERENCIAS.map((s) => (
+              <button key={s} type="button" className="ti-sugerencia" onClick={() => enviar(s)}>
+                {s}
+              </button>
+            ))}
+          </div>
+        )}
+
+        <TutorComposer
+          onSend={enviar}
+          onEscribir={alEscribir}
+          onDictando={setDictando}
+          autoEnviarDictado={modo === 'voz'}
+          disabled={pensando || cargando || !conversacion}
+        />
+
+        <div className="ti-contexto">
+          <span>{curso}</span>
+          <span aria-hidden="true">·</span>
+          <label htmlFor="ti-asignatura">Asignatura</label>
+          <select
+            id="ti-asignatura"
+            value={asignatura}
+            onChange={(e) => setAsignatura(e.target.value)}
+          >
+            <option value="">Cualquiera</option>
+            {ASIGNATURAS.map((a) => (
+              <option key={a} value={a}>
+                {a}
+              </option>
+            ))}
+          </select>
+        </div>
+      </footer>
+
+      <TutorHistorial
+        abierto={historialAbierto}
+        onCerrar={() => setHistorialAbierto(false)}
+        onNueva={nuevaConversacion}
+        onSeleccionar={abrirConversacion}
+        onEliminar={eliminarConversacion}
+        conversaciones={conversaciones}
+        activaId={conversacion?.id || null}
+        cargando={cargandoLista}
+      />
     </div>
   )
 }

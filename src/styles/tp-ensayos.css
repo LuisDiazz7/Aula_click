@@ -473,8 +473,8 @@
 }
 
 .ensayo-filtro.activo {
-  background: var(--text);
-  border-color: var(--text);
+  background: var(--primary);
+  border-color: var(--primary);
   color: #fff;
 }
 
@@ -711,7 +711,7 @@
 }
 
 .perfil-curso-opcion:hover {
-  border-color: #c7d2fe;
+  border-color: rgba(129, 140, 248, 0.45);
 }
 
 .perfil-curso-opcion:focus-within {
@@ -760,7 +760,7 @@
 }
 
 .perfil-area:hover {
-  border-color: #c7d2fe;
+  border-color: rgba(129, 140, 248, 0.45);
 }
 
 .perfil-area:focus-within {
@@ -897,7 +897,7 @@
 }
 
 .modulo-opcion.activo {
-  border-color: #c7d2fe;
+  border-color: rgba(129, 140, 248, 0.45);
   background: var(--primary-soft);
 }
 
@@ -905,7 +905,7 @@
   width: 1.15rem;
   height: 1.15rem;
   margin-top: 0.15rem;
-  border: 2px solid #cbd5e1;
+  border: 2px solid rgba(255, 255, 255, 0.16);
   border-radius: 5px;
   background: var(--surface);
 }
@@ -969,7 +969,7 @@
 }
 
 .tp-materia.estudiando {
-  border-color: #c7d2fe;
+  border-color: rgba(129, 140, 248, 0.45);
   background: linear-gradient(135deg, var(--primary-soft), var(--surface) 60%);
 }
 
@@ -1103,8 +1103,8 @@
 }
 
 .contenidos-grupo-cuenta.algunos {
-  background: #fef3c7;
-  color: #92400e;
+  background: rgba(245, 158, 11, 0.16);
+  color: #fcd34d;
 }
 
 .contenidos-grupo-acciones {
@@ -1475,7 +1475,7 @@
 .modulo-recursos li {
   padding: 0.2rem 0.55rem;
   border-radius: 999px;
-  background: var(--surface-2, #f1f5f9);
+  background: var(--surface-2, rgba(255, 255, 255, 0.05));
 }
 
 .modulo-pronto {

@@ -1057,6 +1057,10 @@ function useReducedMotion() {
 const UNITS_PER_SLOT = 2.25
 
 /**
+ * La figura llena su caja; el busto se dibuja centrado en `.particle-agent-slot`,
+ * que se puede mover y agrandar con CSS (la figura lo sigue, también durante
+ * las transiciones).
+ *
  * @param {object} props
  * @param {'idle'|'listening'|'thinking'|'voice'|'research'|'review'|'analyse'|'reading'|'speaking'|'streaming'|'error'|'asleep'} [props.state]
  * @param {number} [props.ripple] Cada vez que cambia, sale un anillo de luz desde la cara.
@@ -1087,10 +1091,14 @@ export default function ParticleAgent({
     engine.current = figure
     figure.setState(state)
 
+    let last = ''
     const measure = () => {
       const c = el.getBoundingClientRect()
       const s = home.getBoundingClientRect()
       if (!c.width || !c.height) return
+      const key = [c.left, c.top, c.width, c.height, s.left, s.top, s.width, s.height].join()
+      if (key === last) return
+      last = key
       figure.setFrame(
         c.width,
         c.height,
@@ -1099,13 +1107,17 @@ export default function ParticleAgent({
         s.height / UNITS_PER_SLOT,
       )
     }
-    const observer = new ResizeObserver(measure)
-    observer.observe(el)
-    observer.observe(home)
-    measure()
+    // La caja de la figura puede moverse sin cambiar de tamaño (y animarse con
+    // CSS), así que se vuelve a medir en cada cuadro; solo cuesta dos lecturas.
+    let raf = 0
+    const follow = () => {
+      measure()
+      raf = requestAnimationFrame(follow)
+    }
+    follow()
 
     return () => {
-      observer.disconnect()
+      cancelAnimationFrame(raf)
       figure.destroy()
       engine.current = null
     }
@@ -1113,9 +1125,56 @@ export default function ParticleAgent({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [reduced])
 
+  // El puntero se escucha en toda la ventana: lo que esté encima de la figura
+  // (globos, botones) no impide que las partículas reaccionen.
+  useEffect(() => {
+    const mover = (event) => {
+      if (event.pointerType === 'touch') return
+      const r = canvas.current?.getBoundingClientRect()
+      const dentro =
+        r &&
+        event.clientX >= r.left &&
+        event.clientX <= r.right &&
+        event.clientY >= r.top &&
+        event.clientY <= r.bottom
+      pointer.current = { x: event.clientX, y: event.clientY, on: Boolean(dentro && followCursor) }
+    }
+    const salir = () => {
+      pointer.current = { ...pointer.current, on: false }
+    }
+    window.addEventListener('pointermove', mover, { passive: true })
+    document.documentElement.addEventListener('pointerleave', salir)
+    window.addEventListener('blur', salir)
+    return () => {
+      window.removeEventListener('pointermove', mover)
+      document.documentElement.removeEventListener('pointerleave', salir)
+      window.removeEventListener('blur', salir)
+    }
+  }, [followCursor])
+
   useEffect(() => {
     engine.current?.setState(state)
   }, [state, reduced])
+
+  // En el estado "voice" la figura reacciona a una voz inventada: sílabas
+  // dentro de frases.
+  useEffect(() => {
+    if (state !== 'voice') {
+      loudness.current = 0
+      return
+    }
+    let raf = 0
+    const start = performance.now()
+    const tick = (now) => {
+      const t = (now - start) / 1000
+      const phrase = Math.max(0, Math.sin(t * 1.3)) ** 0.4
+      const syllable = 0.5 + 0.5 * Math.sin(t * 17 + Math.sin(t * 5.3) * 2)
+      loudness.current = 0.12 + 0.55 * phrase * syllable
+      raf = requestAnimationFrame(tick)
+    }
+    raf = requestAnimationFrame(tick)
+    return () => cancelAnimationFrame(raf)
+  }, [state])
 
   useEffect(() => {
     if (ripple) engine.current?.ripple(1)
@@ -1126,17 +1185,8 @@ export default function ParticleAgent({
   }, [pulse])
 
   return (
-    <div
-      className={`particle-agent ${className}`}
-      onPointerMove={(event) => {
-        if (event.pointerType === 'touch') return
-        pointer.current = { x: event.clientX, y: event.clientY, on: followCursor }
-      }}
-      onPointerLeave={() => {
-        pointer.current = { ...pointer.current, on: false }
-      }}
-    >
-      <canvas ref={canvas} aria-hidden="true" className="particle-agent-canvas" />
+    <div className={`particle-agent ${className}`} aria-hidden="true">
+      <canvas ref={canvas} className="particle-agent-canvas" />
       <div className="particle-agent-slot-wrap">
         <div ref={slot} className="particle-agent-slot" />
       </div>
