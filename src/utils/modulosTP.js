@@ -1,9 +1,23 @@
 // Ayudas para mostrar los módulos oficiales de una especialidad técnico-profesional.
 
-// Módulos que corresponden al estudiante: los de la especialidad, el común y los de su mención.
-// Sin mención elegida se incluyen solo los de la especialidad y el común.
-export function modulosAplicables(modulos, idMencion) {
-  return modulos.filter((m) => !m.id_mencion || String(m.id_mencion) === String(idMencion))
+// Curso de los módulos ('3° medio' o '4° medio') según el nombre del curso del perfil.
+// Devuelve null si el nombre no permite saberlo (se muestran ambos cursos).
+export function cursoModulos(nombreCurso = '') {
+  const tiene3 = /3\s*°/.test(nombreCurso)
+  const tiene4 = /4\s*°/.test(nombreCurso)
+  if (tiene3 && !tiene4) return '3° medio'
+  if (tiene4 && !tiene3) return '4° medio'
+  return null
+}
+
+// Módulos que corresponden al estudiante: los de la especialidad, el común y los de su mención,
+// solo de su curso si se indica. Sin mención elegida no se incluyen módulos de mención.
+export function modulosAplicables(modulos, idMencion, curso = null) {
+  return modulos.filter(
+    (m) =>
+      (!m.id_mencion || String(m.id_mencion) === String(idMencion)) &&
+      (!curso || !m.curso || m.curso === curso),
+  )
 }
 
 // Grupos para mostrar en pantalla: 3° medio, 4° medio, cada mención y el módulo común.
@@ -28,7 +42,7 @@ export function agruparModulos(modulos, menciones = [], idMencion = '') {
       modulos.filter((m) => String(m.id_mencion) === String(mencion.id)),
     )
   }
-  agregar('comun', 'Módulo común', 'Todas las especialidades', modulos.filter((m) => m.comun))
+  agregar('comun', 'Módulo común', '4° medio · todas las especialidades', modulos.filter((m) => m.comun))
   return grupos
 }
 

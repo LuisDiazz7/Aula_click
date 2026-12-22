@@ -4,7 +4,7 @@ import { useAuth } from '../hooks/useAuth'
 import { getEspecialidad } from '../services/tpService'
 import { actualizarPerfilEstudiante } from '../services/profileService'
 import Loading from '../components/Loading'
-import { agruparModulos, modulosAplicables, totalHoras } from '../utils/modulosTP'
+import { agruparModulos, cursoModulos, modulosAplicables, totalHoras } from '../utils/modulosTP'
 
 export default function DetalleEspecialidad() {
   const { id } = useParams()
@@ -48,6 +48,11 @@ export default function DetalleEspecialidad() {
   const misModulos = new Set(esMia ? perfil.modulos_tp || [] : [])
   const puedeElegir = esMia && Array.isArray(perfil.modulos_tp)
   const grupos = agruparModulos(materias, esp.menciones_tp || [])
+  const miCurso = esMia ? cursoModulos(perfil.cursos?.nombre) : null
+  // Grupos que tocan en el curso del estudiante: su curso y, en 4° medio, su mención y el módulo común.
+  const esDeMiCurso = (clave) =>
+    (miCurso === '3° medio' && clave === '3') ||
+    (miCurso === '4° medio' && (clave === '4' || clave === 'comun' || clave === `mencion-${perfil.id_mencion}`))
 
   // Guarda el perfil completo con otra lista de módulos elegidos.
   async function guardarModulos(modulos) {
@@ -82,7 +87,7 @@ export default function DetalleEspecialidad() {
       area: 'Técnico Profesional',
       idEspecialidad: esp.id,
       idMencion: null,
-      modulos: modulosAplicables(materias, null).map((m) => m.id),
+      modulos: modulosAplicables(materias, null, cursoModulos(perfil.cursos?.nombre)).map((m) => m.id),
     })
     if (res.error) setErrorGuardar(res.error)
     else await cargarPerfil(usuarioDb.id)
@@ -147,6 +152,7 @@ export default function DetalleEspecialidad() {
               <h3 className="tp-modulos-titulo">
                 {g.titulo}
                 {g.detalle && <span>{g.detalle}</span>}
+                {esDeMiCurso(g.clave) && <em className="tp-tu-curso">Tu curso</em>}
               </h3>
               <ol className="tp-materias">
                 {g.modulos.map((m) => {

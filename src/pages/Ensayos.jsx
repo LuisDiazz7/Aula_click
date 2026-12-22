@@ -2,12 +2,15 @@ import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '../hooks/useAuth'
 import { getAsignaturasPorCurso } from '../services/contentService'
-import { contarBanco, getEnsayosPasados } from '../services/ensayoService'
+import { contarBanco, getContenidosEnsayo, getEnsayosPasados } from '../services/ensayoService'
 import { formatoTiempo } from '../components/EnsayoRevision'
-import { PRUEBAS_PAES, segundosSugeridos } from '../data/pruebasPaes'
+import { PRUEBAS_PAES, minutosSugeridos } from '../data/pruebasPaes'
 import Loading from '../components/Loading'
+import ContenidosSelector from '../components/ContenidosSelector'
+import { puntajePaes } from '../utils/puntaje'
 
 const CANTIDADES = [10, 20, 30, 45]
+const MINUTOS = [15, 30, 60, 90]
 const OPCIONES_PAES = Object.entries(PRUEBAS_PAES).map(([clave, p]) => ({ valor: `paes:${clave}`, nombre: p.nombre }))
 const ASIGNATURAS_CON_PAES = new Set(Object.values(PRUEBAS_PAES).map((p) => p.idAsignatura))
 
@@ -25,8 +28,11 @@ export default function Ensayos() {
   const [errorHistorial, setErrorHistorial] = useState('')
 
   const [fuente, setFuente] = useState('')
-  const [disponibles, setDisponibles] = useState(null)
+  const [contenido, setContenido] = useState(null) // { grupos, conteo } o { total } en especialidades
+  const [seleccion, setSeleccion] = useState(new Set())
   const [cantidad, setCantidad] = useState(10)
+  const [tiempo, setTiempo] = useState('sugerido') // 'sugerido' | 'libre' | 'otro' | minutos
+  const [otrosMinutos, setOtrosMinutos] = useState('45')
 
   useEffect(() => {
     if (!perfil || !usuarioDb) return
@@ -54,22 +60,45 @@ export default function Ensayos() {
     })()
   }, [perfil, usuarioDb])
 
-  // Cuántas preguntas hay en el banco de la fuente elegida.
+  // Contenidos que se pueden elegir en la fuente elegida, con cuántas preguntas aporta cada uno.
+  // Por defecto entran todos los que tienen preguntas.
   useEffect(() => {
     if (!fuente) return
     let vigente = true
-    setDisponibles(null)
-    const [tipo, id] = fuente.split(':')
-    contarBanco(tipo, tipo === 'paes' ? id : Number(id)).then(({ count }) => {
-      if (vigente) setDisponibles(count)
-    })
+    setContenido(null)
+    const [tipo, idTexto] = fuente.split(':')
+    const id = tipo === 'paes' ? idTexto : Number(idTexto)
+    ;(async () => {
+      if (tipo === 'especialidad') {
+        const { count } = await contarBanco(tipo, id)
+        if (vigente) setContenido({ grupos: [], total: count })
+        return
+      }
+      const { data } = await getContenidosEnsayo(tipo, id)
+      if (!vigente) return
+      const grupos = data?.grupos || []
+      setContenido({ grupos, conteo: data?.conteo || {} })
+      setSeleccion(new Set(grupos.flatMap((g) => g.items.filter((it) => it.preguntas > 0).map((it) => it.clave))))
+    })()
     return () => { vigente = false }
   }, [fuente])
 
   if (cargando) return <Loading text="Cargando ensayos..." />
 
-  const maximo = disponibles ?? 0
   const prueba = fuente.startsWith('paes:') ? PRUEBAS_PAES[fuente.slice(5)] : null
+
+  // Contenidos elegidos y cuántas preguntas suman (un tema puede aparecer en varios contenidos).
+  const items = (contenido?.grupos || []).flatMap((g) => g.items).filter((it) => it.preguntas > 0)
+  const elegidos = items.filter((it) => seleccion.has(it.clave))
+  const todosElegidos = elegidos.length === items.length
+  const temasElegidos = [...new Set(elegidos.flatMap((it) => it.temas || []))]
+  const lecturasElegidas = elegidos.flatMap((it) => it.lecturas || [])
+  const disponibles = !contenido
+    ? null
+    : contenido.total ?? (lecturasElegidas.length
+      ? elegidos.reduce((s, it) => s + it.preguntas, 0)
+      : temasElegidos.reduce((s, t) => s + (contenido.conteo[t] || 0), 0))
+  const maximo = disponibles ?? 0
   const cantidades = prueba ? [10, 20, 30, prueba.preguntas] : CANTIDADES
   const elegida = cantidades.includes(cantidad) ? cantidad : cantidades[cantidades.length - 1]
   const cantidadFinal = Math.min(elegida, maximo)
@@ -78,10 +107,18 @@ export default function Ensayos() {
     : 0
   const mejor = pasados.reduce((m, e) => Math.max(m, e.puntaje), 0)
 
+  const sugerido = minutosSugeridos(prueba, cantidadFinal || cantidades[0])
+  const minutosOtro = Math.min(300, Math.max(1, Math.round(Number(otrosMinutos)) || 0))
+  const minutos = tiempo === 'libre' ? 0 : tiempo === 'sugerido' ? sugerido : tiempo === 'otro' ? minutosOtro : tiempo
+
   function comenzar(e) {
     e.preventDefault()
     const [tipo, id] = fuente.split(':')
-    navigate(`/ensayos/rendir?tipo=${tipo}&id=${id}&n=${cantidadFinal}`)
+    const params = new URLSearchParams({ tipo, id, n: cantidadFinal, t: minutos })
+    // Solo se envía el filtro si el estudiante quitó algún contenido.
+    if (!todosElegidos && temasElegidos.length) params.set('temas', temasElegidos.join(','))
+    if (!todosElegidos && lecturasElegidas.length) params.set('lecturas', lecturasElegidas.join(','))
+    navigate(`/ensayos/rendir?${params}`)
   }
 
   return (
@@ -90,6 +127,7 @@ export default function Ensayos() {
         <span className="page-eyebrow">Practica como en la prueba real</span>
         <h1>Ensayos</h1>
         <p>Elige una prueba PAES, rinde un ensayo corto o completo, revisa cuáles tuviste buenas y malas, y aprende de la explicación de cada error.</p>
+        <Link to="/ranking" className="btn btn-secondary btn-sm ensayo-ver-ranking">🏆 Ver ranking top 100</Link>
       </div>
 
       <form className="ensayo-crear" onSubmit={comenzar}>
@@ -139,11 +177,60 @@ export default function Ensayos() {
               {disponibles === null
                 ? 'Contando preguntas disponibles...'
                 : disponibles === 0
-                  ? 'Este ensayo aún no tiene preguntas.'
-                  : `Hay ${disponibles} preguntas disponibles; tu ensayo tendrá ${cantidadFinal}${prueba ? ` y un tiempo sugerido de ${formatoTiempo(segundosSugeridos(prueba, cantidadFinal))}` : ''}.`}
+                  ? items.length && !elegidos.length
+                    ? 'Elige al menos un contenido.'
+                    : 'Este ensayo aún no tiene preguntas.'
+                  : `Con ${todosElegidos ? 'todos los contenidos' : 'los contenidos elegidos'} hay ${disponibles} preguntas; tu ensayo tendrá ${cantidadFinal}.`}
+            </small>
+          </fieldset>
+
+          <fieldset className="field ensayo-cantidad">
+            <legend>Tiempo</legend>
+            <div className="ensayo-cantidad-opciones">
+              {[
+                { valor: 'sugerido', texto: `Sugerido (${sugerido} min)` },
+                ...MINUTOS.map((m) => ({ valor: m, texto: `${m} min` })),
+                { valor: 'otro', texto: 'Otro' },
+                { valor: 'libre', texto: 'Sin límite' },
+              ].map((o) => (
+                <label key={o.valor} className={`ensayo-chip ${tiempo === o.valor ? 'activo' : ''}`}>
+                  <input
+                    type="radio"
+                    name="tiempo"
+                    value={o.valor}
+                    checked={tiempo === o.valor}
+                    onChange={() => setTiempo(o.valor)}
+                  />
+                  {o.texto}
+                </label>
+              ))}
+            </div>
+            {tiempo === 'otro' && (
+              <label className="ensayo-otro-tiempo">
+                <input
+                  type="number"
+                  min="1"
+                  max="300"
+                  inputMode="numeric"
+                  value={otrosMinutos}
+                  onChange={(e) => setOtrosMinutos(e.target.value)}
+                  aria-label="Minutos del ensayo"
+                />
+                minutos
+              </label>
+            )}
+            <small>
+              {minutos
+                ? `Tendrás ${minutos} minuto${minutos === 1 ? '' : 's'}. Cuando se acabe el tiempo, el ensayo se entrega solo.`
+                : 'Sin límite: verás un cronómetro con el tiempo que llevas.'}
+              {tiempo === 'sugerido' && (prueba ? ' El sugerido es proporcional al de la prueba oficial.' : ' El sugerido es de 2 minutos por pregunta.')}
             </small>
           </fieldset>
         </div>
+
+        {contenido?.grupos.length > 0 && (
+          <ContenidosSelector grupos={contenido.grupos} seleccion={seleccion} onChange={setSeleccion} />
+        )}
 
         <button type="submit" className="btn btn-primary" disabled={!fuente || !cantidadFinal}>
           Comenzar ensayo
@@ -177,6 +264,9 @@ export default function Ensayos() {
                     <span className={`ensayo-pct ${e.puntaje >= 70 ? 'alto' : e.puntaje >= 40 ? 'medio' : 'bajo'}`}>
                       {e.puntaje}%
                     </span>
+                    {(e.prueba || e.titulo.startsWith('Ensayo PAES')) && (
+                      <span className="ensayo-pts">{e.puntaje_paes ?? puntajePaes(e.correctas, e.total_preguntas)} pts</span>
+                    )}
                   </div>
                 </Link>
               </li>

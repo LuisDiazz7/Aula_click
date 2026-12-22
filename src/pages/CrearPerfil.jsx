@@ -4,6 +4,7 @@ import { useAuth } from '../hooks/useAuth'
 import { getCursos, crearPerfilEstudiante, getUsuarioPorCorreo, getPerfilEstudiante } from '../services/profileService'
 import Loading from '../components/Loading'
 import EspecialidadSelector from '../components/EspecialidadSelector'
+import { cursoModulos } from '../utils/modulosTP'
 
 const AREAS = [
   {
@@ -37,8 +38,6 @@ export default function CrearPerfil() {
     ;(async () => {
       const { data: cursosData } = await getCursos()
       setCursos(cursosData || [])
-      // Con un solo curso disponible no hace falta preguntarlo.
-      if (cursosData?.length === 1) setIdCurso(String(cursosData[0].id))
 
       let id = usuarioDb?.id
       if (!id) {
@@ -72,7 +71,8 @@ export default function CrearPerfil() {
   }
 
   const esTP = area === 'Técnico Profesional'
-  const cursoUnico = cursos.length === 1 ? cursos[0] : null
+  const cursoElegido = cursos.find((c) => String(c.id) === idCurso)
+  const curso = cursoModulos(cursoElegido?.nombre)
 
   async function handleSubmit(e) {
     e.preventDefault()
@@ -90,7 +90,7 @@ export default function CrearPerfil() {
       idCurso: Number(idCurso),
       area,
       idEspecialidad: Number(tp.idEspecialidad) || null,
-      idMencion: Number(tp.idMencion) || null,
+      idMencion: curso === '3° medio' ? null : Number(tp.idMencion) || null,
       modulos: tp.modulos,
     })
 
@@ -130,21 +130,23 @@ export default function CrearPerfil() {
               />
             </div>
 
-            {cursoUnico ? (
-              <p className="perfil-curso">
-                Curso <strong>{cursoUnico.nombre}</strong>
-              </p>
-            ) : (
-              <div className="field">
-                <label htmlFor="curso">Curso</label>
-                <select id="curso" value={idCurso} onChange={(e) => setIdCurso(e.target.value)} required>
-                  <option value="">Selecciona tu curso</option>
-                  {cursos.map((c) => (
-                    <option key={c.id} value={c.id}>{c.nombre}</option>
-                  ))}
-                </select>
+            <div className="field">
+              <span className="field-label" id="curso-label">¿En qué curso estás?</span>
+              <div className="perfil-cursos" role="radiogroup" aria-labelledby="curso-label">
+                {cursos.map((c) => (
+                  <label key={c.id} className={`perfil-curso-opcion ${idCurso === String(c.id) ? 'activo' : ''}`}>
+                    <input
+                      type="radio"
+                      name="curso"
+                      value={c.id}
+                      checked={idCurso === String(c.id)}
+                      onChange={() => setIdCurso(String(c.id))}
+                    />
+                    {c.nombre}
+                  </label>
+                ))}
               </div>
-            )}
+            </div>
           </div>
         </section>
 
@@ -178,7 +180,8 @@ export default function CrearPerfil() {
               <p className="perfil-paso-ayuda">
                 Elige entre las 35 especialidades técnico-profesionales de Chile, agrupadas por sector.
               </p>
-              <EspecialidadSelector valor={tp} onChange={setTp} conModulos />
+              {!idCurso && <p className="perfil-paso-ayuda">Elige primero tu curso para ver los módulos que te tocan.</p>}
+              <EspecialidadSelector valor={tp} onChange={setTp} conModulos={Boolean(idCurso)} curso={curso} />
             </div>
           </section>
         )}

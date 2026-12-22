@@ -4,8 +4,9 @@ import { agruparModulos, modulosAplicables, totalHoras } from '../utils/modulosT
 
 // Lista de módulos oficiales de una especialidad para elegir cuáles estudiar.
 // `valor` = ids elegidos; `onChange` recibe la nueva lista de ids.
-// Al cambiar de especialidad o de mención se marcan los módulos que le corresponden.
-export default function ModulosSelector({ idEspecialidad, idMencion, menciones = [], valor, onChange }) {
+// Al cambiar de especialidad, mención o curso se marcan los módulos que le corresponden.
+// `curso` = '3° medio' | '4° medio' | null (null muestra ambos cursos).
+export default function ModulosSelector({ idEspecialidad, idMencion, curso = null, menciones = [], valor, onChange }) {
   const [modulos, setModulos] = useState([])
   const [cargando, setCargando] = useState(true)
   const [fallo, setFallo] = useState('')
@@ -25,19 +26,19 @@ export default function ModulosSelector({ idEspecialidad, idMencion, menciones =
     return () => { vigente = false }
   }, [idEspecialidad])
 
-  const aplicables = useMemo(() => modulosAplicables(modulos, idMencion), [modulos, idMencion])
+  const aplicables = useMemo(() => modulosAplicables(modulos, idMencion, curso), [modulos, idMencion, curso])
 
   // Marca por defecto los módulos que corresponden. Si ya había una elección válida
   // (por ejemplo, al editar el perfil), se respeta la primera vez.
   useEffect(() => {
     if (cargando || !modulos.length) return
-    const clave = `${idEspecialidad}-${idMencion || ''}`
+    const clave = `${idEspecialidad}-${idMencion || ''}-${curso || ''}`
     if (ultimaClave.current === clave) return
     const ids = new Set(aplicables.map((m) => m.id))
     const eleccionValida = ultimaClave.current === null && valor.length > 0 && valor.every((id) => ids.has(id))
     ultimaClave.current = clave
     if (!eleccionValida) onChange(aplicables.map((m) => m.id))
-  }, [cargando, modulos, aplicables, idEspecialidad, idMencion, valor, onChange])
+  }, [cargando, modulos, aplicables, idEspecialidad, idMencion, curso, valor, onChange])
 
   if (!idEspecialidad) return null
   if (cargando) return <p className="muted">Cargando módulos...</p>
@@ -47,7 +48,7 @@ export default function ModulosSelector({ idEspecialidad, idMencion, menciones =
   const elegidos = new Set(valor)
   const seleccion = aplicables.filter((m) => elegidos.has(m.id))
   const grupos = agruparModulos(aplicables, menciones, idMencion)
-  const faltaMencion = menciones.length > 0 && !idMencion
+  const faltaMencion = menciones.length > 0 && !idMencion && curso !== '3° medio'
 
   function alternar(id) {
     onChange(elegidos.has(id) ? valor.filter((v) => v !== id) : [...valor, id])
@@ -57,8 +58,8 @@ export default function ModulosSelector({ idEspecialidad, idMencion, menciones =
     <fieldset className="modulos-selector">
       <legend>¿Qué módulos quieres estudiar?</legend>
       <p className="modulos-ayuda">
-        Son los módulos oficiales de tu especialidad, según el programa del Mineduc. Marcamos los que te
-        corresponden: desmarca los que no quieras ver por ahora.
+        Son los módulos oficiales de tu especialidad{curso ? ` para ${curso}` : ''}, según el programa del
+        Mineduc. Marcamos los que te corresponden: desmarca los que no quieras ver por ahora.
       </p>
 
       <div className="modulos-barra">

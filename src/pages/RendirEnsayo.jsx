@@ -22,6 +22,11 @@ export default function RendirEnsayo() {
   const tipo = prueba ? 'paes' : params.get('tipo') === 'especialidad' ? 'especialidad' : 'asignatura'
   const idReferencia = prueba ? params.get('id') : Number(params.get('id'))
   const cantidad = Math.max(1, Math.min(prueba?.preguntas ?? 60, Number(params.get('n')) || 10))
+  const listaIds = (nombre) => (params.get(nombre) || '').split(',').map(Number).filter((n) => n > 0)
+  const temasParam = params.get('temas') || ''
+  const lecturasParam = params.get('lecturas') || ''
+  // Tiempo elegido en minutos (0 = sin límite). Si no viene, se usa el sugerido de la PAES sin cortar.
+  const minutosElegidos = params.has('t') ? Math.max(0, Math.min(300, Number(params.get('t')) || 0)) : null
 
   const [titulo, setTitulo] = useState('')
   const [preguntas, setPreguntas] = useState([])
@@ -37,7 +42,7 @@ export default function RendirEnsayo() {
   useEffect(() => {
     ;(async () => {
       const [{ data, error }, nombre] = await Promise.all([
-        armarEnsayo(tipo, idReferencia, cantidad),
+        armarEnsayo(tipo, idReferencia, cantidad, { temas: listaIds('temas'), lecturas: listaIds('lecturas') }),
         tipo === 'paes'
           ? PRUEBAS_PAES[idReferencia].nombre
           : tipo === 'especialidad'
@@ -48,16 +53,17 @@ export default function RendirEnsayo() {
         setFallo(error)
         return
       }
-      setTitulo(
-        tipo === 'paes'
-          ? `Ensayo PAES ${nombre}`
-          : `Ensayo de ${nombre || (tipo === 'especialidad' ? 'especialidad' : 'asignatura')}`,
-      )
+      const base = tipo === 'paes'
+        ? `Ensayo PAES ${nombre}`
+        : `Ensayo de ${nombre || (tipo === 'especialidad' ? 'especialidad' : 'asignatura')}`
+      setTitulo(temasParam || lecturasParam ? `${base} (contenidos elegidos)` : base)
       setPreguntas(data)
       setRespuestas(new Array(data.length).fill(null))
       setEtapa('rindiendo')
     })()
-  }, [tipo, idReferencia, cantidad])
+    // listaIds lee los mismos parámetros que temasParam y lecturasParam.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [tipo, idReferencia, cantidad, temasParam, lecturasParam])
 
   const corriendo = etapa === 'rindiendo' || etapa === 'confirmar'
   useEffect(() => {
@@ -65,6 +71,13 @@ export default function RendirEnsayo() {
     timer.current = setInterval(() => setSegundos((s) => s + 1), 1000)
     return () => clearInterval(timer.current)
   }, [corriendo])
+
+  // Se acabó el tiempo elegido: el ensayo se entrega con lo respondido.
+  const terminarRef = useRef(null)
+  const segundosLimite = minutosElegidos > 0 ? minutosElegidos * 60 : null
+  useEffect(() => {
+    if (corriendo && segundosLimite && segundos >= segundosLimite) terminarRef.current?.()
+  }, [corriendo, segundos, segundosLimite])
 
   if (fallo) {
     return (
@@ -85,7 +98,7 @@ export default function RendirEnsayo() {
         <p className="form-error">
           No pudimos guardar este ensayo ({errorGuardado}). Puedes revisarlo ahora, pero no aparecerá en tus ensayos pasados.
         </p>
-        <EnsayoRevision ensayo={resultadoLocal} />
+        <EnsayoRevision ensayo={resultadoLocal} revelar />
       </div>
     )
   }
@@ -93,7 +106,12 @@ export default function RendirEnsayo() {
   const respondidas = respuestas.filter((r) => r !== null).length
   const sinResponder = preguntas.length - respondidas
   const pregunta = preguntas[indice]
-  const limite = prueba ? segundosSugeridos(prueba, preguntas.length) : null
+  // Con tiempo elegido, el ensayo se entrega solo al terminar el tiempo; sin él, solo se avisa.
+  const estricto = Boolean(segundosLimite)
+  const limite = estricto
+    ? segundosLimite
+    : minutosElegidos === null && prueba ? segundosSugeridos(prueba, preguntas.length) : null
+  const restantes = limite ? Math.max(0, limite - segundos) : null
 
   function marcar(letra) {
     setRespuestas((prev) => {
@@ -115,9 +133,10 @@ export default function RendirEnsayo() {
       preguntas,
       respuestas,
       tiempoSegundos: tiempo,
+      personalizado: Boolean(temasParam || lecturasParam),
     })
     if (res.data) {
-      navigate(`/ensayos/${res.data.id}`, { replace: true })
+      navigate(`/ensayos/${res.data.id}`, { replace: true, state: { recienEntregado: true } })
       return
     }
 
@@ -134,6 +153,8 @@ export default function RendirEnsayo() {
     const correctas = detalle.filter((d) => d.es_correcta).length
     setResultadoLocal({
       titulo,
+      prueba: tipo === 'paes' ? idReferencia : null,
+      personalizado: Boolean(temasParam || lecturasParam),
       correctas,
       total_preguntas: detalle.length,
       puntaje: Math.round((correctas / detalle.length) * 100),
@@ -143,6 +164,7 @@ export default function RendirEnsayo() {
     setErrorGuardado(res.error || 'error desconocido')
     setEtapa('local')
   }
+  terminarRef.current = terminar
 
   return (
     <div className="page">
@@ -155,13 +177,23 @@ export default function RendirEnsayo() {
       <div className="quiz-card ensayo-rendir">
         <div className="quiz-toolbar">
           <span className="question-number">Pregunta {indice + 1} de {preguntas.length}</span>
-          <span className="quiz-timer">⏱ {formatoTiempo(segundos)}{limite && ` de ${formatoTiempo(limite)}`}</span>
+          {estricto ? (
+            <span className={`quiz-timer ${restantes <= 60 ? 'quiz-timer-urgente' : ''}`} role="timer" aria-live="off">
+              ⏱ Quedan {formatoTiempo(restantes)}
+            </span>
+          ) : (
+            <span className="quiz-timer">⏱ {formatoTiempo(segundos)}{limite && ` de ${formatoTiempo(limite)}`}</span>
+          )}
         </div>
         <div className="quiz-progress">
           <div className="quiz-progress-bar" style={{ width: `${(respondidas / preguntas.length) * 100}%` }}></div>
         </div>
 
-        {limite && segundos >= limite && (
+        {estricto && restantes <= 60 && restantes > 0 && (
+          <p className="paes-nota" role="status">Queda menos de un minuto: el ensayo se entregará solo.</p>
+        )}
+
+        {!estricto && limite && segundos >= limite && (
           <p className="paes-nota" role="status">Se cumplió el tiempo de la prueba. Puedes terminar el ensayo o seguir practicando.</p>
         )}
 

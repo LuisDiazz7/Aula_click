@@ -1,6 +1,9 @@
 import { useState } from 'react'
 import { IconCheck, IconX } from '../utils/icons'
+import { Link } from 'react-router-dom'
 import TextoLectura from './TextoLectura'
+import PuntajeRevelado from './PuntajeRevelado'
+import { formatoNota, motivoFueraDeRanking, notaChilena, puntajePaes } from '../utils/puntaje'
 
 const LETRAS = ['A', 'B', 'C', 'D']
 
@@ -63,29 +66,63 @@ function Pregunta({ r }) {
   )
 }
 
-export default function EnsayoRevision({ ensayo }) {
+// `revelar`: el ensayo se acaba de entregar; se muestra primero la animación del puntaje.
+export default function EnsayoRevision({ ensayo, revelar = false, onRevelado }) {
   const [filtro, setFiltro] = useState('todas')
+  const [revelando, setRevelando] = useState(revelar)
   const respuestas = ensayo.ensayo_respuestas || []
   const malas = respuestas.filter((r) => !r.es_correcta)
   const buenas = respuestas.filter((r) => r.es_correcta)
   const lista = filtro === 'malas' ? malas : filtro === 'buenas' ? buenas : respuestas
   const pct = ensayo.puntaje ?? 0
+  const total = ensayo.total_preguntas
+  const esPaes = Boolean(ensayo.prueba) || ensayo.titulo?.startsWith('Ensayo PAES')
+  const puntaje = ensayo.puntaje_paes ?? puntajePaes(ensayo.correctas, total)
+  const nota = notaChilena(ensayo.correctas, total)
+  const fueraDeRanking = esPaes ? motivoFueraDeRanking(ensayo) : null
 
   return (
     <div className="ensayo-revision">
+      {revelando && (
+        <PuntajeRevelado
+          valor={esPaes ? puntaje : nota}
+          minimo={esPaes ? 100 : 1}
+          maximo={esPaes ? 1000 : 7}
+          decimales={esPaes ? 0 : 1}
+          etiqueta={esPaes ? 'puntos PAES' : 'nota'}
+          detalle={`${ensayo.correctas} de ${total} correctas · ${pct}% de logro`}
+          mensaje={mensaje(pct)}
+          onCerrar={() => {
+            setRevelando(false)
+            onRevelado?.()
+          }}
+        />
+      )}
       <section className="ensayo-resumen">
-        <div className={`result-circle ${pct === 100 ? 'perfect' : 'normal'}`}>
-          <span className="result-number">{ensayo.correctas}/{ensayo.total_preguntas}</span>
-          <span className="result-label">correctas</span>
+        <div className={`result-circle ensayo-circulo-puntaje ${pct === 100 ? 'perfect' : 'normal'}`}>
+          <span className="result-number">{esPaes ? puntaje : formatoNota(nota)}</span>
+          <span className="result-label">{esPaes ? 'puntos PAES' : 'nota'}</span>
         </div>
         <div>
-          <h2>{pct}% de logro</h2>
+          <h2>{ensayo.correctas} de {total} correctas · {pct}% de logro</h2>
           <p className="result-message">{mensaje(pct)}</p>
+          <p className="ensayo-escala">
+            {esPaes
+              ? 'Puntaje estimado en escala PAES (100 a 1000), proporcional a tus respuestas buenas.'
+              : 'Nota en escala 1,0 a 7,0, con 60 % de exigencia.'}
+          </p>
           <dl className="ensayo-datos">
             <div><dt>Buenas</dt><dd className="ok">{buenas.length}</dd></div>
             <div><dt>Malas</dt><dd className="bad">{malas.length}</dd></div>
             <div><dt>Tiempo</dt><dd>{formatoTiempo(ensayo.tiempo_segundos)}</dd></div>
+            {esPaes && <div><dt>Nota</dt><dd>{formatoNota(nota)}</dd></div>}
           </dl>
+          {esPaes && ensayo.prueba && (
+            <p className="ensayo-ranking-nota">
+              {fueraDeRanking || 'Este ensayo cuenta para el ranking: si es tu mejor puntaje, aparecerá ahí.'}{' '}
+              <Link to={`/ranking?prueba=${ensayo.prueba}`}>Ver ranking →</Link>
+            </p>
+          )}
         </div>
       </section>
 

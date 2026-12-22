@@ -4,6 +4,7 @@ import { useAuth } from '../hooks/useAuth'
 import { getCursos, actualizarPerfilEstudiante } from '../services/profileService'
 import Loading from '../components/Loading'
 import EspecialidadSelector from '../components/EspecialidadSelector'
+import { cursoModulos } from '../utils/modulosTP'
 
 export default function Perfil() {
   const navigate = useNavigate()
@@ -36,6 +37,8 @@ export default function Perfil() {
 
   if (!perfil) return <Loading text="Cargando perfil..." />
 
+  const curso = cursoModulos(cursos.find((c) => String(c.id) === idCurso)?.nombre || perfil.cursos?.nombre)
+
   async function guardar(e) {
     e.preventDefault()
     setError('')
@@ -49,7 +52,7 @@ export default function Perfil() {
       idCurso: Number(idCurso),
       area,
       idEspecialidad: Number(tp.idEspecialidad) || null,
-      idMencion: Number(tp.idMencion) || null,
+      idMencion: curso === '3° medio' ? null : Number(tp.idMencion) || null,
       modulos: tp.modulos,
     })
 
@@ -149,7 +152,7 @@ export default function Perfil() {
                   <option value="Técnico Profesional">Técnico Profesional</option>
                 </select>
               </div>
-              {area === 'Técnico Profesional' && <EspecialidadSelector valor={tp} onChange={setTp} conModulos />}
+              {area === 'Técnico Profesional' && <EspecialidadSelector valor={tp} onChange={setTp} conModulos curso={curso} />}
               {error && <p className="form-error">{error}</p>}
               <div className="btn-row">
                 <button type="submit" className="btn btn-primary" disabled={guardando}>

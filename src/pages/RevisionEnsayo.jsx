@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Link, useNavigate, useParams } from 'react-router-dom'
+import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
 import { getEnsayo, eliminarEnsayo } from '../services/ensayoService'
 import EnsayoRevision from '../components/EnsayoRevision'
 import Loading from '../components/Loading'
@@ -7,6 +7,9 @@ import Loading from '../components/Loading'
 export default function RevisionEnsayo() {
   const { id } = useParams()
   const navigate = useNavigate()
+  // Al llegar justo después de entregar el ensayo se anima el puntaje.
+  const location = useLocation()
+  const recienEntregado = Boolean(location.state?.recienEntregado)
   const [ensayo, setEnsayo] = useState(null)
   const [cargando, setCargando] = useState(true)
   const [fallo, setFallo] = useState('')
@@ -55,7 +58,12 @@ export default function RevisionEnsayo() {
             <h1>{ensayo.titulo}</h1>
           </div>
 
-          <EnsayoRevision ensayo={ensayo} />
+          <EnsayoRevision
+            ensayo={ensayo}
+            revelar={recienEntregado}
+            // Al cerrar la animación se olvida el aviso, para que no se repita al recargar.
+            onRevelado={() => navigate(location.pathname, { replace: true })}
+          />
 
           <div className="btn-row ensayo-acciones">
             <Link to="/ensayos" className="btn btn-primary">Crear otro ensayo</Link>

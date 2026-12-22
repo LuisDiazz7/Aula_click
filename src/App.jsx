@@ -24,6 +24,7 @@ import DetalleEspecialidad from './pages/DetalleEspecialidad'
 import Ensayos from './pages/Ensayos'
 import RendirEnsayo from './pages/RendirEnsayo'
 import RevisionEnsayo from './pages/RevisionEnsayo'
+import Ranking from './pages/Ranking'
 
 function FallbackRoute() {
   const { user, perfil } = useAuth()
@@ -63,6 +64,7 @@ function Shell() {
               <Route path="/ensayos" element={<Ensayos />} />
               <Route path="/ensayos/rendir" element={<RendirEnsayo />} />
               <Route path="/ensayos/:id" element={<RevisionEnsayo />} />
+              <Route path="/ranking" element={<Ranking />} />
             </Route>
           </Route>
 

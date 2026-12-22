@@ -5,7 +5,8 @@ import ModulosSelector from './ModulosSelector'
 // Selector en cascada: sector económico → especialidad → mención (si la especialidad tiene)
 // y, con `conModulos`, los módulos oficiales que el estudiante quiere estudiar.
 // `valor` = { idEspecialidad, idMencion, modulos }; `onChange` recibe el mismo formato.
-export default function EspecialidadSelector({ valor, onChange, conModulos = false }) {
+// `curso` ('3° medio' | '4° medio' | null): en 3° medio no se pide mención, que se define en 4°.
+export default function EspecialidadSelector({ valor, onChange, conModulos = false, curso = null }) {
   const [sectores, setSectores] = useState([])
   const [cargando, setCargando] = useState(true)
   const [fallo, setFallo] = useState('')
@@ -32,6 +33,7 @@ export default function EspecialidadSelector({ valor, onChange, conModulos = fal
   const sector = useMemo(() => sectores.find((s) => String(s.id) === idSector), [sectores, idSector])
   const especialidad = sector?.especialidades_tp.find((e) => String(e.id) === String(valor.idEspecialidad))
   const menciones = especialidad?.menciones_tp ?? []
+  const pideMencion = menciones.length > 0 && curso !== '3° medio'
 
   if (cargando) return <p className="muted">Cargando especialidades...</p>
   if (fallo) return <p className="form-error">{fallo}</p>
@@ -74,7 +76,7 @@ export default function EspecialidadSelector({ valor, onChange, conModulos = fal
         </div>
       )}
 
-      {menciones.length > 0 && (
+      {pideMencion && (
         <div className="field">
           <label htmlFor="mencion">Mención</label>
           <select
@@ -87,14 +89,15 @@ export default function EspecialidadSelector({ valor, onChange, conModulos = fal
               <option key={m.id} value={m.id}>{m.nombre}</option>
             ))}
           </select>
-          <small>La mención se define en 4° medio; puedes dejarla para después.</small>
+          <small>{curso ? 'En 4° medio estudias los módulos de tu mención.' : 'La mención se define en 4° medio; puedes dejarla para después.'}</small>
         </div>
       )}
 
       {conModulos && especialidad && (
         <ModulosSelector
           idEspecialidad={especialidad.id}
-          idMencion={valor.idMencion}
+          idMencion={pideMencion ? valor.idMencion : ''}
+          curso={curso}
           menciones={menciones}
           valor={valor.modulos || []}
           onChange={(modulos) => onChange({ ...valor, modulos })}
